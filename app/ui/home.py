@@ -155,12 +155,15 @@ def full(B, daily):
     left, right = st.columns([2.25, 1], gap="medium")
     with left:
         with st.container(key="panel_prod"):
-            view = st.session_state.get("home_view") or cfg.default_view
+            if st.session_state.get("home_view") is None:
+                st.session_state["home_view"] = st.session_state.get("_last_home_view", cfg.default_view)
+            view = st.session_state["home_view"]
+            st.session_state["_last_home_view"] = view
             sel, start, end = _period(daily, today, view)
             total = sel.kWh.sum()
             a, b = st.columns([1.45, 1])
             with b:
-                st.segmented_control("period", ["today", "week", "month"], default=cfg.default_view,
+                st.segmented_control("period", ["today", "week", "month"],
                                      key="home_view", label_visibility="collapsed",
                                      format_func=lambda v: t({"today": "today", "week": "this_week", "month": "this_month"}[v]))
             if view == "today":
