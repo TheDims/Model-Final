@@ -30,14 +30,14 @@ from appcore.forecast import in_india   # noqa: E402
 from ui.state import init_state, location, PAGES   # noqa: E402
 from ui.style import css, brand, html, t, HOUSE_ART   # noqa: E402
 from ui.data import weather, REFRESH_S   # noqa: E402
-from ui import home, forecast, usage, tips, settings   # noqa: E402
+from ui import home, forecast, history, usage, tips, settings   # noqa: E402
 
 st.set_page_config(page_title="SolarHome Forecast", page_icon="☀️", layout="wide")
 cfg = init_state()
 css()
 
-ICONS = {"home": ":material/home:", "forecast": ":material/bar_chart:", "usage": ":material/power:",
-         "tips": ":material/eco:", "settings": ":material/settings:"}
+ICONS = {"home": ":material/home:", "forecast": ":material/bar_chart:", "history": ":material/history:",
+         "usage": ":material/power:", "tips": ":material/eco:", "settings": ":material/settings:"}
 with st.sidebar:
     html(brand())
     st.write("")
@@ -49,8 +49,8 @@ with st.sidebar:
     html(f'<div style="margin-top:30px">{HOUSE_ART}</div>'
          f'<div class="label" style="margin:2px 0 0 8px">{t("slogan")}</div>')
 
-RENDER = {"home": home.render, "forecast": forecast.render, "usage": usage.render,
-          "tips": tips.render, "settings": settings.render}
+RENDER = {"home": home.render, "forecast": forecast.render, "history": history.render,
+          "usage": usage.render, "tips": tips.render, "settings": settings.render}
 
 
 @st.fragment(run_every=REFRESH_S)

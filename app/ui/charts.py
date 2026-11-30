@@ -63,17 +63,18 @@ def day_curve(x, day, now=None, band=True, window=None, height=320):
     finish(fig, height, legend=band)
 
 
-def day_bars(daily, today, height=320, field="kWh", title=None, fmt=None):
+def day_bars(daily, today, height=320, field="kWh", title=None, fmt=None, measured_days=None):
     """Staaf per dag: verleden (berekend met het weer zoals het was), vandaag, voorspelling."""
     A, LI, _, _ = theme()
     u = unit_name()
     lab = [fmt(pd.Timestamp(d)) if fmt else date_short(pd.Timestamp(d), lang()) for d in daily.index]
     past = [d < today for d in daily.index]
-    color = [A if d == today else (rgba(A, .55) if p else rgba(LI, .75)) for d, p in zip(daily.index, past)]
+    meas = set(measured_days or [])
+    color = [A if (d == today or d in meas) else (rgba(A, .55) if p else rgba(LI, .75)) for d, p in zip(daily.index, past)]
     fig = go.Figure(go.Bar(x=lab, y=daily[field], marker_color=color, marker_cornerradius=8,
                            marker_pattern_shape=["" if p or d == today else "/" for d, p in zip(daily.index, past)],
                            marker_pattern_fgcolor="rgba(255,255,255,.6)", name=t("forecast"),
-                           customdata=[t("estimated") if p else t("forecast") for p in past],
+                           customdata=[t("measured") if d in meas else (t("estimated") if p else t("forecast")) for d, p in zip(daily.index, past)],
                            hovertemplate="%{x}: %{y:.1f} " + u + " (%{customdata})<extra></extra>"))
     if "p10_kWh" in daily:
         fut = [not p for p in past]
@@ -132,7 +133,7 @@ def health_chart(df, rules):
     fig = go.Figure()
     fig.add_bar(x=lab, y=last.act, name=t("measured"), marker_cornerradius=6,
                 marker_color=[A if v else "#cfc6bb" for v in last.valid],
-                customdata=[t("cloudy_day") if not v else "" for v in last.valid],
+                customdata=[t("measured") if d in meas else (t("estimated") if p else t("forecast")) for d, p in zip(daily.index, past)],
                 hovertemplate="%{x}: %{y:.1f} " + u + " %{customdata}<extra></extra>")
     fig.add_scatter(x=lab, y=normal, name=t("expected"), mode="lines+markers", line=dict(color=NAVY, width=2))
     fig.add_scatter(x=lab, y=normal * rules["t_clean"], name=f"{rules['t_clean'] * 100:.0f}%", mode="lines",
