@@ -59,7 +59,7 @@ def render():
         r = daily.loc[sel]
         if r.rough:
             st.caption(f"⚠️ {t('rough_day')}")
-        html(f'<div class="row" style="gap:24px"><div class="mid">{energy(r.kWh)}</div><div class="label">'
+        html(f'<div class="row dayline" style="gap:24px"><div class="mid">{energy(r.kWh)}</div><div class="label">'
              f'{t("likely", a=f"{r.p10_kWh:.1f}", b=f"{r.p90_kWh:.1f}")} · 🌡️ {r.t_min:.0f}–{r.t_max:.0f} °C · '
              f'☁️ {r.cloud:.0f}% · 🌧️ {r.rain_prob:.0f}%</div></div>')
         day_curve(x, sel, now=now if sel == today else None, band=True, window=best_window(x.pred_kW), height=300)

@@ -180,7 +180,19 @@ section[data-testid="stSidebar"] div[role="radiogroup"] p{{font-size:16px}}
 .season{{border-radius:16px;padding:14px;height:100%}}
 .insight{{display:flex;gap:12px;align-items:flex-start;background:#f7faf5;border-radius:12px;padding:10px 12px;margin-bottom:8px}}
 .foot{{color:#a08f7e;font-size:12px;margin-top:6px}}
+@media (max-width:640px){{
+.hero{{padding:16px!important}}
+.hero .row{{gap:14px!important}}
+.hero svg{{width:56px;height:56px;flex-shrink:0}}
+.hero .title{{font-size:{28 * S:.0f}px}}
+.hdr{{gap:10px;justify-content:flex-start;flex-wrap:wrap}}
+.hdr .sep{{display:none}}
+.hdr .avatar{{width:38px;height:38px}}
+.dayline{{flex-direction:column;align-items:flex-start;gap:6px!important}}
+.dayline .mid{{white-space:nowrap}}
+}}
 </style>""")
+
 
 
 # ---------- iconen en illustraties ----------
