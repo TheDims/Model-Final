@@ -159,6 +159,7 @@ def render():
                 ins.append(("🕒", t("ins_peak_hour", h=f"{h:02d}:00"), t("ins_peak_hour_sub")))
             else:
                 daily_use = f.use.groupby(f.index.date).sum() * 0.25
+                daily_use = daily_use[daily_use.index <= today] if (daily_use.index <= today).any() else daily_use
                 top = daily_use.idxmax()
                 lbl = (f"{weekday_short(pd.Timestamp(top), lang())} {day_month(pd.Timestamp(top), lang())}")
                 ins.append(("🕒", t("ins_peak_day", d=lbl, x=f"{daily_use.max():.1f}", u=unit_name()),

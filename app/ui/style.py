@@ -191,6 +191,16 @@ section[data-testid="stSidebar"] div[role="radiogroup"] p{{font-size:16px}}
 .dayline{{flex-direction:column;align-items:flex-start;gap:6px!important}}
 .dayline .mid{{white-space:nowrap}}
 }}
+@media (max-width:1100px){{
+.hdr{{gap:8px;justify-content:flex-start;flex-wrap:wrap}}
+.hdr .sep{{display:none}}
+.hdr .row{{gap:6px!important}}
+.hdr .avatar{{width:36px;height:36px}}
+}}
+@media (max-width:900px){{
+.st-key-home_view button,.st-key-usage_view button,.st-key-history_view button{{padding:4px 10px!important;font-size:13px!important;min-width:0!important}}
+.st-key-home_view,.st-key-usage_view,.st-key-history_view{{max-width:100%}}
+}}
 </style>""")
 
 
