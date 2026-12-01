@@ -133,7 +133,7 @@ def health_chart(df, rules):
     fig = go.Figure()
     fig.add_bar(x=lab, y=last.act, name=t("measured"), marker_cornerradius=6,
                 marker_color=[A if v else "#cfc6bb" for v in last.valid],
-                customdata=[t("measured") if d in meas else (t("estimated") if p else t("forecast")) for d, p in zip(daily.index, past)],
+                customdata=[t("cloudy_day") if not v else "" for v in last.valid],
                 hovertemplate="%{x}: %{y:.1f} " + u + " %{customdata}<extra></extra>")
     fig.add_scatter(x=lab, y=normal, name=t("expected"), mode="lines+markers", line=dict(color=NAVY, width=2))
     fig.add_scatter(x=lab, y=normal * rules["t_clean"], name=f"{rules['t_clean'] * 100:.0f}%", mode="lines",
