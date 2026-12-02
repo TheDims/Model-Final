@@ -1,0 +1,77 @@
+{
+  "dataset": "ukpv",
+  "train": [
+    "2024-03-06",
+    "2024-06-30"
+  ],
+  "test": [
+    "2024-07-01",
+    "2025-03-31"
+  ],
+  "drempel": 0.3,
+  "gekozen_features": [
+    "GHI",
+    "GHI_MU",
+    "GHI_SD",
+    "KT_MU",
+    "CS_GHI_IN",
+    "CS_GHI_IN_MU",
+    "T_AIR_IN",
+    "T_AIR_IN_MU",
+    "COSZ",
+    "COSZ_MU",
+    "PVLIB",
+    "PVLIB_MU",
+    "PVLIB_SD"
+  ],
+  "resultaten": {
+    "pvlib x f (zoals eindmodel v2, geen Ridge)": {
+      "features": 1.0,
+      "nRMSE_%": 14.3274,
+      "dag_mu_%": 12.0906,
+      "dag_sigma_%": 6.8199,
+      "CV_%": 56.4068,
+      "huis_dagen": 10914.0
+    },
+    "Ridge 17 (baseline)": {
+      "features": 17.0,
+      "nRMSE_%": 14.3028,
+      "dag_mu_%": 12.3059,
+      "dag_sigma_%": 6.5097,
+      "CV_%": 52.8993,
+      "huis_dagen": 10914.0
+    },
+    "Ridge 51 (alles)": {
+      "features": 51.0,
+      "nRMSE_%": 14.2364,
+      "dag_mu_%": 12.229,
+      "dag_sigma_%": 6.5453,
+      "CV_%": 53.5233,
+      "huis_dagen": 10914.0
+    },
+    "Ridge 51, |r| >= 0.1": {
+      "features": 18.0,
+      "nRMSE_%": 14.4797,
+      "dag_mu_%": 12.4087,
+      "dag_sigma_%": 6.698,
+      "CV_%": 53.978,
+      "huis_dagen": 10914.0
+    },
+    "Ridge 51, |r| >= 0.3": {
+      "features": 13.0,
+      "nRMSE_%": 14.5253,
+      "dag_mu_%": 12.4395,
+      "dag_sigma_%": 6.7219,
+      "CV_%": 54.0371,
+      "huis_dagen": 10914.0
+    },
+    "Ridge 51, |r| >= 0.5": {
+      "features": 10.0,
+      "nRMSE_%": 14.5401,
+      "dag_mu_%": 12.4385,
+      "dag_sigma_%": 6.7613,
+      "CV_%": 54.3577,
+      "huis_dagen": 10914.0
+    }
+  }
+}
