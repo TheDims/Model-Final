@@ -116,7 +116,8 @@ def flows(d15, readings):
     cfg = st.session_state
     d15 = d15.assign(date=d15.DATE_TIME.dt.date)
     t_mean = d15.groupby("date")["T"].mean()
-    cats = usage.daily_use(t_mean, cfg.monthly_units, cfg.ac_setpoint, cfg.has_ac)
+    cats = usage.daily_use(t_mean, cfg.monthly_units, cfg.ac_setpoint, cfg.has_ac,
+                           cfg.appliances if cfg.use_appliances else None)
     m_use, m_sol = measured(readings, "use"), measured(readings, "solar")
     for day, v in m_use.items():                       # gemeten verbruik: groepen schalen
         if day in cats.index and cats.loc[day].sum() > 0:

@@ -118,6 +118,12 @@ for lang in LANGS:
     rows.append({"scenario": f"taal {lang}", "pagina": "forecast", "check": "geen fout + v2-scores",
                  "ok": not errors and f"**{ERR}%**" in text, "detail": "; ".join(errors)[:200]})
 
+# %% 4. Verbruik uit een lijst apparaten (feedback meeting 10): settings, usage en tips zonder fout
+for page in ["settings", "usage", "tips"]:
+    text, errors = run_page({"city": "Bengaluru", "use_appliances": True}, page)
+    rows.append({"scenario": "verbruik uit apparatenlijst", "pagina": page, "check": "geen fout",
+                 "ok": not errors, "detail": "; ".join(errors)[:200]})
+
 res = pd.DataFrame(rows)
 pd.set_option("display.width", 200)
 print(res.to_string(index=False))

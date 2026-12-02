@@ -20,6 +20,7 @@ import streamlit as st
 
 from appcore.config import PROFILE_FILE, USER
 from appcore.i18n import LANGS
+from appcore.usage import APPLIANCES
 
 CITIES = {   # (breedtegraad, lengtegraad)
     "New Delhi": (28.61, 77.21), "Mumbai": (19.08, 72.88), "Bengaluru": (12.97, 77.59),
@@ -60,7 +61,7 @@ DEFAULTS = dict(
     inv_auto=True, inv_kw=2.5, roof="rcc_high", facing="S", auto_tilt=True, tilt=28,
     shade="sh_none", clean="cl_2week", dust="dust_normal", age=0, tariff=7.0,
     # mijn huis (verbruik)
-    monthly_units=300.0, has_ac=True, ac_setpoint=24,
+    monthly_units=300.0, has_ac=True, ac_setpoint=24, use_appliances=False, appliances=list(APPLIANCES),
     # app
     theme="Saffron", unit="kWh", big_text=False, default_view="today", widgets=list(HOME_WIDGETS),
     simple_view=True, energy_style="both")

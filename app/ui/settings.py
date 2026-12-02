@@ -8,6 +8,7 @@ import pandas as pd
 import streamlit as st
 
 from appcore.i18n import LANGS
+from appcore.usage import appliance_kwh
 from .state import (CHOICES, PANEL_W, THEMES, HOME_WIDGETS, VIEWS, OTHER, location, system,
                     save_profile, reset_profile)
 from .style import t, html, header, ICON, theme
@@ -71,7 +72,25 @@ def render():
     with tab2:
         a, b = st.columns(2, gap="large")
         with a:
-            st.number_input(t("monthly_units"), 30.0, 3000.0, step=10.0, key="monthly_units", help=t("monthly_units_h"))
+            st.toggle(t("use_appliances"), key="use_appliances", help=t("use_appliances_h"))
+            if cfg.use_appliances:
+                groups = ["cooling", "kitchen", "lighting", "water", "electronics", "other"]
+                edited = st.data_editor(
+                    pd.DataFrame(cfg.appliances, columns=["name", "group", "watts", "hours"]),
+                    key="appl_editor", num_rows="dynamic", hide_index=True, width="stretch",
+                    column_config={
+                        "name": st.column_config.TextColumn(t("appl_name")),
+                        "group": st.column_config.SelectboxColumn(t("appl_group"), options=groups,
+                                                                  format_func=lambda g: t("cat_" + g)),
+                        "watts": st.column_config.NumberColumn(t("appl_watts"), min_value=0, max_value=10000, step=5),
+                        "hours": st.column_config.NumberColumn(t("appl_hours"), min_value=0.0, max_value=24.0,
+                                                               step=0.1)})
+                cfg.appliances = edited.to_dict("records")
+                day = sum(appliance_kwh(cfg.appliances).values())
+                st.caption(t("appl_total", d=f"{day:.1f}", m=f"{day * 30:.0f}"))
+            else:
+                st.number_input(t("monthly_units"), 30.0, 3000.0, step=10.0, key="monthly_units",
+                                help=t("monthly_units_h"))
             st.toggle(t("has_ac"), key="has_ac")
             if cfg.has_ac:
                 st.slider(t("ac_setpoint"), 18, 30, key="ac_setpoint", help=t("ac_setpoint_h"))
