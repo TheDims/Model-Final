@@ -86,7 +86,7 @@ def alert_top(meta):
     elif s["level"] == "clean":
         msg, color = t("al_clean", p=f"{(1 - s['r_window']) * 100:.0f}"), "#d68a00"
     elif dust_reminder(meta["soiling_now_%"], meta.get("dry_days")):
-        msg, color = t("al_dust", d=meta.get("dry_days") or "45+", s=f'{meta["soiling_now_%"]:.0f}'), "#b07a1a"
+        msg, color = t("al_dust", d=meta.get("dry_days") or "45+", s=f'{meta["soiling_now_%"]:.1f}'), "#b07a1a"
     else:
         return
     a, b = st.columns([3.2, 1])
