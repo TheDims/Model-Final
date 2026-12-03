@@ -1,13 +1,14 @@
-pandas
-numpy
-scikit-learn
-matplotlib
-joblib
-pvlib
-statsmodels
-scipy
-pyarrow
-rdflib      # TAAK 5a: Brick-metadata HKUST (.ttl)
-polars      # TAAK 5b: UK PV streamen van Hugging Face
-streamlit   # app (app/app.py)
-plotly      # grafieken in de app
+# Versions tested on 2 Dec 2026 (Python 3.12, Windows): app/test_app.py 56 of 56 checks OK.
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+matplotlib==3.11.2
+joblib==1.6.0
+pvlib==0.16.1
+statsmodels==0.15.0
+scipy==1.18.1
+pyarrow==26.0.1
+rdflib==7.6.0   # TAAK 5a: Brick-metadata HKUST (.ttl)
+polars==2.1.0   # TAAK 5b: UK PV streamen van Hugging Face
+streamlit==1.67.0   # app (app/app.py)
+plotly==7.1.0   # grafieken in de app

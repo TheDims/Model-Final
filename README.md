@@ -1,8 +1,32 @@
-# Model Final – SolarHome Forecast (final model)
+﻿# Model Final – SolarHome Forecast (final model)
 
 One honestly tested regression model that forecasts solar power: first on the Kaggle data of Plant 1 and 2, then
 with a weather model (ERA5) as input, so that it works for a house in India. Working instructions: `AGENTS.md`.
 All choices with date and motivation: `BESLISSINGEN.md` (decision log, in Dutch).
+
+## Install and run (deployment instructions)
+
+You need Python 3.12 or 3.13 and an internet connection (the app fetches the weather forecast from Open-Meteo).
+
+```
+git clone https://github.com/TheDims/Model-Final.git
+cd Model-Final
+python -m pip install -r requirements.txt
+python -m streamlit run app/app.py
+```
+
+The app opens at http://localhost:8501. On Windows you can also double-click `start_app.bat`.
+Check that it works: `python app/test_usage.py` (seconds) and `python app/test_app.py` (3-6 minutes, needs internet).
+
+- **SSL error on Windows** (`CERTIFICATE_VERIFY_FAILED ... certificate has expired`): Python does not trust the
+  certificate it receives. Run `python -m pip install pip-system-certs` so that Python uses the Windows certificates.
+- **Model file:** the app loads `modellen/model_final_v2.joblib`, which is in the repository. The versions in
+  `requirements.txt` are the ones it was tested with; other scikit-learn versions may fail to load the file.
+- **Datasets:** the app needs no dataset. The research scripts use the Kaggle data (India), HKUST (Hong Kong) and
+  UK PV (Open Climate Fix). They are not in the repository because of their licences and size (up to several GB).
+  Where to download each one and which accounts you need: `data/README.md`.
+- **Your data** (profile and typed-in production) stays on your computer in `app/gebruiker/`, which git ignores.
+- Licence: MIT (`LICENSE`).
 
 The pipeline was run twice (see **"Run 2 – 70/30"** below):
 
@@ -72,7 +96,7 @@ It loads `modellen/model_final_v2.joblib`; if that file is missing, it shows the
 
 **Tests:** `python app/test_app.py` runs the app without a browser (Streamlit AppTest) for the four personas
 (Anita, Rahul, Lakshmi, Vikram), a new house without data and a house with 6 weeks of data, on every page, plus the
-forecast page in all 6 languages (47 checks, all pass). It uses a temporary user folder, not your own data.
+forecast page in all 6 languages, plus the appliance list (56 checks, all pass). It uses a temporary user folder, not your own data.
 
 **Same result as the model:** with the same calibration, the app computes exactly the same forecast as
 `eindmodel_v2.py` (difference 0.0 kW on the UK test data). The app calibrates from daily totals (users only enter kWh
