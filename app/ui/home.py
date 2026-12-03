@@ -82,7 +82,7 @@ def alert_top(meta):
         return
     if s["level"] == "service":
         r = s["r_last"] if s["reason"] == "low_day" else s["r_window"]      # % van normaal
-        msg, color = t("al_service" if s["reason"] == "low_day" else "al_service_wash", p=f"{r * 100:.0f}"), "#c0392b"
+        msg, color = t("al_service" if s["reason"] == "low_day" else "al_service_wash", p=f"{r * 100:.1f}"), "#c0392b"
     elif s["level"] == "clean":
         msg, color = t("al_clean", p=f"{(1 - s['r_window']) * 100:.0f}"), "#d68a00"
     elif dust_reminder(meta["soiling_now_%"], meta.get("dry_days")):
@@ -155,12 +155,15 @@ def full(B, daily):
     left, right = st.columns([2.25, 1], gap="medium")
     with left:
         with st.container(key="panel_prod"):
-            view = st.session_state.get("home_view") or cfg.default_view
+            if st.session_state.get("home_view") is None:
+                st.session_state["home_view"] = st.session_state.get("_last_home_view", cfg.default_view)
+            view = st.session_state["home_view"]
+            st.session_state["_last_home_view"] = view
             sel, start, end = _period(daily, today, view)
             total = sel.kWh.sum()
             a, b = st.columns([1.45, 1])
             with b:
-                st.segmented_control("period", ["today", "week", "month"], default=cfg.default_view,
+                st.segmented_control("period", ["today", "week", "month"],
                                      key="home_view", label_visibility="collapsed",
                                      format_func=lambda v: t({"today": "today", "week": "this_week", "month": "this_month"}[v]))
             if view == "today":
@@ -177,7 +180,10 @@ def full(B, daily):
             cmp_html = ""
             if ref:
                 ch = (total / ref - 1) * 100
-                arrow = f'<span class="up">↑ {ch:.0f}%</span>' if ch >= 0 else f'<span class="down">↓ {abs(ch):.0f}%</span>'
+                if round(ch) == 0:
+                    arrow = '<span style="color:#8a7a6b;font-weight:700">→ 0%</span>'
+                else:
+                    arrow = f'<span class="up">↑ {ch:.0f}%</span>' if ch > 0 else f'<span class="down">↓ {abs(ch):.0f}%</span>'
                 cmp_html = f'{arrow} <span class="subtitle">{cmp_txt}</span>'
             title = {"today": "prod_today", "week": "prod_week", "month": "prod_month"}[view]
             icon = svg_weather(day_icon(sel.cloud.mean(), sel.rain_prob.max()), 76) if view == "today" else ""
@@ -190,6 +196,8 @@ def full(B, daily):
                 day_curve(x, today, now=now, band=False, window=best_window(x.pred_kW), height=300)
             else:
                 day_bars(sel, today, height=300, fmt=(lambda ts: str(ts.day)) if view == "month" else None)
+                if view == "month" and sel.index.max() < end.date():
+                    st.caption(t("month_cut"))
         st.write("")
         c1, c2 = st.columns(2, gap="medium")
         if "next3" in show:

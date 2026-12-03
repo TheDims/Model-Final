@@ -9,4 +9,4 @@ textColor = "#2a1f17"
 runOnSave = true
 
 [client]
-toolbarMode = "viewer"     # geen 'Deploy'-knop en ontwikkelaarsmenu voor gebruikers
+toolbarMode = "minimal"     # geen 'Deploy'-knop en ontwikkelaarsmenu voor gebruikers

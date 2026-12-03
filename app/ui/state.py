@@ -50,7 +50,7 @@ THEMES = {   # naam: (accent, licht accent, achtergrond)
     "Leaf green": ("#3d8b3d", "#9bd27d", "#f4f8ef"),
     "Royal navy": ("#13294b", "#f7a01b", "#f5f6fa"),
 }
-PAGES = ["home", "forecast", "usage", "tips", "settings"]
+PAGES = ["home", "forecast", "history", "usage", "tips", "settings"]
 HOME_WIDGETS = ["health", "next3", "impact", "consumption", "action", "plan"]
 VIEWS = ["today", "week", "month"]
 DEFAULTS = dict(

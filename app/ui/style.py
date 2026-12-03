@@ -180,7 +180,29 @@ section[data-testid="stSidebar"] div[role="radiogroup"] p{{font-size:16px}}
 .season{{border-radius:16px;padding:14px;height:100%}}
 .insight{{display:flex;gap:12px;align-items:flex-start;background:#f7faf5;border-radius:12px;padding:10px 12px;margin-bottom:8px}}
 .foot{{color:#a08f7e;font-size:12px;margin-top:6px}}
+@media (max-width:640px){{
+.hero{{padding:16px!important}}
+.hero .row{{gap:14px!important}}
+.hero svg{{width:56px;height:56px;flex-shrink:0}}
+.hero .title{{font-size:{28 * S:.0f}px}}
+.hdr{{gap:10px;justify-content:flex-start;flex-wrap:wrap}}
+.hdr .sep{{display:none}}
+.hdr .avatar{{width:38px;height:38px}}
+.dayline{{flex-direction:column;align-items:flex-start;gap:6px!important}}
+.dayline .mid{{white-space:nowrap}}
+}}
+@media (max-width:1100px){{
+.hdr{{gap:8px;justify-content:flex-start;flex-wrap:wrap}}
+.hdr .sep{{display:none}}
+.hdr .row{{gap:6px!important}}
+.hdr .avatar{{width:36px;height:36px}}
+}}
+@media (max-width:900px){{
+.st-key-home_view button,.st-key-usage_view button,.st-key-history_view button{{padding:4px 10px!important;font-size:13px!important;min-width:0!important}}
+.st-key-home_view,.st-key-usage_view,.st-key-history_view{{max-width:100%}}
+}}
 </style>""")
+
 
 
 # ---------- iconen en illustraties ----------
