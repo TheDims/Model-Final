@@ -95,7 +95,7 @@ def render():
             if cfg.has_ac:
                 st.slider(t("ac_setpoint"), 18, 30, key="ac_setpoint", help=t("ac_setpoint_h"))
         with b:
-            html(f'<div class="card blueish">{t("home_explain")}</div>')
+            html(f'<div class="card blueish">{t("home_explain_appl" if cfg.use_appliances else "home_explain")}</div>')
     with tab3:
         a, b = st.columns(2, gap="large")
         with a:
