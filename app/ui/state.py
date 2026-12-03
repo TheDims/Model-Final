@@ -57,7 +57,7 @@ DEFAULTS = dict(
     page="home", lang="en", name="",
     # locatie en panelen
     city="New Delhi", lat_custom=22.0, lon_custom=79.0, size_mode="m_panels", n_panels=6,
-    panel_w=500, kwp=3.0, roof_area=300.0, area_unit="sq ft", tech="perc", inv_type="grid",
+    panel_w=500, kwp=3.0, roof_area=28.0, area_unit="m²", tech="perc", inv_type="grid",
     inv_auto=True, inv_kw=2.5, roof="rcc_high", facing="S", auto_tilt=True, tilt=28,
     shade="sh_none", clean="cl_2week", dust="dust_normal", age=0, tariff=7.0,
     # mijn huis (verbruik)
@@ -67,7 +67,7 @@ DEFAULTS = dict(
     simple_view=True, energy_style="both")
 CHOICES = {"page": PAGES, "lang": list(LANGS), "city": list(CITIES) + [OTHER],
            "size_mode": ["m_panels", "m_kw", "m_area"], "panel_w": PANEL_W,
-           "area_unit": ["sq ft", "m²"], "tech": list(TECH), "inv_type": ["grid", "hybrid", "offgrid"],
+           "area_unit": ["m²", "sq ft"], "tech": list(TECH), "inv_type": ["grid", "hybrid", "offgrid"],
            "roof": list(ROOF), "facing": list(FACING), "shade": list(SHADE), "clean": list(CLEAN),
            "dust": list(DUST), "theme": list(THEMES), "unit": ["kWh", "units"], "default_view": VIEWS,
            "energy_style": ["kwh", "examples", "both"]}
