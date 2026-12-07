@@ -1,0 +1,11 @@
+,,fit_us_per_sample,predict_us_per_sample,nRMSE_%,nMAE_%,R2
+Hong Kong,Final model (app),10.8816,0.7376,16.7268,12.2333,0.6092
+Hong Kong,LR on pvlib estimate,1.7026,0.0646,16.8144,11.9003,0.6051
+Hong Kong,"Ridge, 17 features",3.1322,0.5521,15.8251,11.1021,0.6502
+Hong Kong,"Random forest, 17 features",75.6561,2.2471,16.1549,11.0707,0.6354
+Hong Kong,"Gradient boosting, 17 features",7.7786,1.288,15.6871,10.9339,0.6563
+United Kingdom,Final model (app),15.6149,0.0734,14.3264,9.8771,0.6902
+United Kingdom,LR on pvlib estimate,0.3508,0.0344,15.0009,10.6715,0.6604
+United Kingdom,"Ridge, 17 features",2.4327,0.3701,14.3028,9.8816,0.6912
+United Kingdom,"Random forest, 17 features",110.4046,1.8695,13.6037,9.233,0.7207
+United Kingdom,"Gradient boosting, 17 features",7.9996,1.2626,13.6548,9.3493,0.7186
