@@ -220,6 +220,7 @@ def run(name, frame):
     return tab
 
 
-# %% 5. Run
-results = {"ukpv": run("ukpv", ukpv_frame), "hkust": run("hkust", hkust_frame)}
-print("\nKlaar met TAAK 8. Resultaten in", OUT)
+# %% 5. Run (niet bij import vanuit taak9_plots.py)
+if __name__ == "__main__":
+    results = {"ukpv": run("ukpv", ukpv_frame), "hkust": run("hkust", hkust_frame)}
+    print("\nKlaar met TAAK 8. Resultaten in", OUT)
