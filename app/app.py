@@ -15,7 +15,7 @@ REALTIME
     opnieuw opgehaald; Home, Forecast en My Usage verversen zich dan vanzelf.
   - Het verleden (deze week/maand/jaar) wordt berekend met het weer zoals het WAS.
 
-Pagina's (in ui/): Home, Forecast, My Usage, Tips, Settings.
+Pagina's (in ui/): Home, Forecast, History, My Usage, Tips, Settings, User guide.
 Gebruikersdata staat lokaal in gebruiker/ (profiel.json, mijn_panelen.json).
 """
 from pathlib import Path
@@ -30,14 +30,15 @@ from appcore.forecast import in_india   # noqa: E402
 from ui.state import init_state, location, PAGES   # noqa: E402
 from ui.style import css, brand, html, t, HOUSE_ART   # noqa: E402
 from ui.data import weather, REFRESH_S   # noqa: E402
-from ui import home, forecast, history, usage, tips, settings   # noqa: E402
+from ui import home, forecast, history, usage, tips, settings, guide   # noqa: E402
 
 st.set_page_config(page_title="SolarHome Forecast", page_icon="☀️", layout="wide")
 cfg = init_state()
 css()
 
 ICONS = {"home": ":material/home:", "forecast": ":material/bar_chart:", "history": ":material/history:",
-         "usage": ":material/power:", "tips": ":material/eco:", "settings": ":material/settings:"}
+         "usage": ":material/power:", "tips": ":material/eco:", "settings": ":material/settings:",
+         "guide": ":material/menu_book:"}
 with st.sidebar:
     html(brand())
     st.write("")
@@ -67,6 +68,8 @@ def live_page():
 lat, lon, _ = location()
 if cfg.page == "settings":
     settings.render()
+elif cfg.page == "guide":                           # handleiding: geen weer of locatie nodig
+    guide.render()
 elif not in_india(lat, lon):
     st.error(t("outside"))
 else:
