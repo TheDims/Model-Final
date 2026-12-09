@@ -35,7 +35,7 @@ The pipeline was run twice (see **"Run 2 – 70/30"** below):
 | Run 1 `split30` | choose on days 1–10, test on days 11–34 | `resultaten/split30/` | `modellen/model_final_split30.joblib` (= `model_final.joblib`): LR GHI | ✅ archive |
 | **Run 2 `split70`** | **train on days 1–24, test on days 25–34** | `resultaten/split70/` | `modellen/model_final_split70.joblib`: LR POA | ✅ main run |
 | Learning curve | 10 / 17 / 24 / 27 training days, test days 28–34 | `resultaten/leercurve/` | – (measurement only) | ✅ |
-| **Final model v2** | no training period needed; tested on UK PV (Jul 2024 – Mar 2025) | `resultaten/taak5/ukpv/eindmodel_v2/` | `modellen/model_final_v2.joblib`: pvlib × factor (4 weeks) + blending + band | ✅ **official final model for the app** (decision #60) |
+| **Final model** | no training period needed; tested on UK PV (Jul 2024 – Mar 2025) | `resultaten/taak5/ukpv/eindmodel_v2/` | `modellen/model_final_v2.joblib`: pvlib × factor (4 weeks) + blending + band | ✅ **official final model for the app** (decision #60) |
 
 | Phase | Script |
 |---|---|
@@ -51,7 +51,7 @@ The pipeline was run twice (see **"Run 2 – 70/30"** below):
 | 5a – HKUST Hong Kong 2021–2023 | `taak5a_hkust_stations.py` → `_data.py` → `_tests.py` → `_kalibratie.py` (→ `_satelliet.py`) | `resultaten/taak5/hkust/` |
 | 5b – UK PV 2024–2025: day-ahead and horizon | `taak5b_ukpv_systemen.py` → `_weer.py` → `_tests.py` → `_horizon_mix.py`, `_multimodel.py`, `_band.py` | `resultaten/taak5/ukpv/` |
 | 6 – Faiman fit | `taak6_faiman.py` | `resultaten/taak6/` |
-| Final model v2 | `eindmodel_v2.py` (after the 5b scripts) | `resultaten/taak5/ukpv/eindmodel_v2/`, `modellen/model_final_v2.joblib` |
+| Final model | `eindmodel_v2.py` (after the 5b scripts) | `resultaten/taak5/ukpv/eindmodel_v2/`, `modellen/model_final_v2.joblib` |
 
 | `solarcore/` | What |
 |---|---|
@@ -60,7 +60,7 @@ The pipeline was run twice (see **"Run 2 – 70/30"** below):
 | `physics.py`, `weather.py` | pvlib physics, ERA5 (Open-Meteo) |
 | `models.py`, `evaluate.py`, `forecast_features.py` | model ladders, metrics / selection rule / bootstrap / band, features for forecasting ahead |
 | `hkust.py`, `ukpv.py`, `forecast_api.py` | external datasets and archived weather forecasts / satellite |
-| `model_v2.py` | final model v2: calibration, blending, band (also for the app) |
+| `model_v2.py` | final model: calibration, blending, band (also for the app) |
 | `plots.py` | fixed chart style |
 
 **Running:** with the Anaconda Python (Python 3.13, see `requirements.txt`), F5 in Spyder or in VS Code.
@@ -71,7 +71,7 @@ viewed is set per run in `solarcore/config.py` (`TEST_VRIJGEGEVEN`).
 
 ## Running the app
 
-The Streamlit app in `app/` is the user interface for **final model v2** (decision #60). It shows the solar power
+The Streamlit app in `app/` is the user interface for **the final model** (decision #60). It shows the solar power
 forecast for a house in India (today + 15 days), with a likely range (P10–P90), tips and panel health alerts.
 
 **Start:** double-click `start_app.bat`, or in a terminal in this folder:
@@ -609,7 +609,7 @@ sizes fairly, on the same days.*
 - With more training data **e5 and e6 are the best ERA5 models** (~1.5–2 pp better on the test days and a much
   smaller daily error). On the validation folds all ERA5 models were within 0.5 pp, so the rule chose the simplest.
   According to the protocol the choice was not changed.
-- **Decided (16 Nov 2026, decision #60):** LR POA (run 2) is the tested core model in the report; final model v2
+- **Decided (16 Nov 2026, decision #60):** LR POA (run 2) is the tested core model in the report; the final model
   (`modellen/model_final_v2.joblib`, see "Improving the model") is the official model for the app.
 
 **Limitations run 2:** only 10 test days (20 plant-days); the test is not blind (#19); ERA5 is weather in hindsight
@@ -946,24 +946,24 @@ control run (`SOLAR_RUN=split30_check`, phases 2–4) gives exactly the same num
 
 Why the old band failed: in low sun "factor × forecast" is almost 0 wide (coverage 24 %), and the band was only
 calibrated on May–June (in autumn/winter a house often delivers almost nothing while sun is forecast). With more days
-ahead the old band gets even worse (44–64 %). **Variant B goes into final model v2.**
+ahead the old band gets even worse (44–64 %). **Variant B goes into the final model.**
 
-**3. Final model v2 – "new house" (`eindmodel_v2.py`, `solarcore/model_v2.py` → `modellen/model_final_v2.joblib`)**
+**3. Final model – "new house" (`eindmodel_v2.py`, `solarcore/model_v2.py` → `modellen/model_final_v2.joblib`)**
 pvlib (kWp, tilt, orientation) × factor from the last 4 weeks, blended with the mean day (also from the last
 4 weeks), band variant B. **No training period needed**: after 4 weeks of own measured data the model is complete.
 
 | UK test Jul 2024 – Mar 2025 (40 houses) | nRMSE % | R² | daily error % |
 |---|---|---|---|
 | LR POA (step 3; needs Mar–Jun 2024 as training) | 14.58 | 0.68 | 27.2 |
-| **v2: pvlib × f, blended (w = 0.87)** | **14.34** | 0.69 | 25.3 |
-| v2: pvlib × f, without blending | 14.34 | 0.69 | 24.1 |
-| v2: mean day only | 19.31 | 0.44 | 44.6 |
+| **Final model: pvlib × f, blended (w = 0.87)** | **14.34** | 0.69 | 25.3 |
+| Final model: pvlib × f, without blending | 14.34 | 0.69 | 24.1 |
+| Final model: mean day only | 19.31 | 0.44 | 44.6 |
 
-- v2 is significantly slightly better than LR POA (−0.24 pp; 90 %: −0.34…−0.14) and needs no training.
+- The final model is significantly slightly better than LR POA (−0.24 pp; 90 %: −0.34…−0.14) and needs no training.
 - Numbers after the code review of 24 Nov 2026 (decision #73): for day-ahead, the calibration now only uses data
   measured before the forecast was made (before: Monday used Sunday's later data). This cost 0.01–0.02 pp
   (14.32 → 14.34 %). Older texts and task 8 (#67–#70) still use 14.32 %.
-- Band v2: 79.2 % coverage (all seasons 78.5–79.8 %).
+- Band of the final model: 79.2 % coverage (all seasons 78.5–79.8 %).
 - Horizon (blended per day): day 1 14.0 · day 2 15.1 · day 4 17.3 · day 7 19.7 · day 10 20.0 · day 15 20.8 %.
 - HKUST (Hong Kong) showed the same: continuous calibration 18.1 % ≈ 2 years of history (#43).
 - **Assumptions:** pvlib parameters (PARAMS, DC/AC 1.1), blending weights from the UK training period, band in
@@ -982,41 +982,41 @@ pvlib (kWp, tilt, orientation) × factor from the last 4 weeks, blended with the
 | LR on the 3 models | 14.38 | −0.19 pp |
 
 → No relevant gain (≤ 0.2 pp, and the model chosen by the rule is even worse on the test). ECMWF alone stays; that
-is also what final model v2 uses.
+is also what the final model uses.
 
 ## Summary "improving the model"
 | What | Result | Consequence |
 |---|---|---|
 | Regression test Kaggle | identical to run 1 | Kaggle results remain valid |
-| Band with real forecasts | old band 63 %, new band (B) 79 % | band B in v2 |
-| Final model v2 | 14.3 % without training (LR POA 14.6 % with training) | official final model for the app (#60) |
+| Band with real forecasts | old band 63 %, new band (B) 79 % | band B in the final model |
+| Final model | 14.3 % without training (LR POA 14.6 % with training) | official final model for the app (#60) |
 | Several weather models | ≤ 0.2 pp | not worth it |
 
 ## TASK 8 – Feedback pitch week 9 (`taak8_feedback_pitch9.py` → `resultaten/taak8/<dataset>/<scenario>`, decisions #67–#70, revised in #75)
 
-Teachers' tips after pitch week 9 (plus the Orbit idea from the interim feedback), each tested against final model v2 on
+Teachers' tips after pitch week 9 (plus the Orbit idea from the interim feedback), each tested against the final model on
 **two datasets**: UK PV (40 homes, real ECMWF forecasts, train Mar–Jun 2024, test Jul 2024 – Mar 2025) and HKUST
 (5 stations, ERA5, train 2021–2022 with all seasons, test 2023). Rule fixed before running: adopt only if ≥ 0.3 pp
-better than v2 **and** the 90 % bootstrap interval of the difference is below 0.
+better than the final model **and** the 90 % bootstrap interval of the difference is below 0.
 
 **Revised after the code review (24 Nov 2026, #75).** Two scenarios for *when a day's yield is known*:
 - **evening**: the forecast for tomorrow is made at 21:00, after sunset, so today's yield is known (the app);
 - **strict**: the forecast is made 24 h before the target (as in the UK test), so today is not finished yet.
 
-All variants, including the weekly v2 reference, now use the same information. Choices inside a family (window,
+All variants, including the weekly final model reference, now use the same information. Choices inside a family (window,
 half-life, Kalman q, tree depth) are made on the validation period only, not on the test. The first run
-(`eerste_run/`) let the daily variants use one day more than v2 and picked some variants on the test.
+(`eerste_run/`) let the daily variants use one day more than the final model and picked some variants on the test.
 
-Difference with v2 on the test, in pp (negative = better; **bold** = meets the rule):
+Difference with the final model on the test, in pp (negative = better; **bold** = meets the rule):
 
 | Tip | UK evening | UK strict | HKUST evening | HKUST strict | Verdict |
 |---|---|---|---|---|---|
-| – **v2 (reference), nRMSE** | 14.32 % | 14.34 % | 16.58 % | 16.67 % | |
+| – **final model (reference), nRMSE** | 14.32 % | 14.34 % | 16.58 % | 16.67 % | |
 | Stream learning: f every day, exponential forgetting (half-life chosen on validation: 14 / 14 / 7 / 14 d) | −0.12 | −0.09 | **−0.68** | **−0.48** | only tip better on both datasets in both scenarios; meets the rule on HKUST only |
 | f every day, last 28 days | −0.06 | −0.04 | **−0.32** | −0.29 | smaller than with forgetting |
-| Decision tree on the residual of v2 (depth on validation) | −0.02 | +1.19 | **−0.31** | **−0.32** | unstable: much worse on UK strict; needs training, no cold start |
+| Decision tree on the residual of the final model (depth on validation) | −0.02 | +1.19 | **−0.31** | **−0.32** | unstable: much worse on UK strict; needs training, no cold start |
 | Decision tree instead of LR (depth 5) | +0.13 | +0.12 | −0.27 (n.s.) | −0.37 (n.s.) | not adopted |
-| Tree as switch between techniques | 0.00 | 0.00 | +0.01 | +0.01 | almost always picks v2 |
+| Tree as switch between techniques | 0.00 | 0.00 | +0.01 | +0.01 | almost always picks the final model |
 | Calibration window (chosen on validation: 8 wk / 8 wk / all / all) | −0.01 (n.s.) | −0.01 (n.s.) | −0.08 (n.s.) | −0.16 (n.s.) | 4 weeks is fine |
 | Mean/std of past clearness as features (all days) | −0.10 | −0.10 | −0.17 | −0.17 | too small, needs training |
 | Bayesian calibration (Kalman, q on validation) | +0.29 | +0.37 | −0.41 (n.s.) | +0.41 (n.s.) | no gain |
