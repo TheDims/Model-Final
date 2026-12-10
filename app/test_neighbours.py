@@ -10,7 +10,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "app"))
-from solarcore.neighbours import haversine_km, neighbour_factor, community_row   # noqa: E402
+from solarcore.neighbours import haversine_km, neighbour_factor, community_row, load_community   # noqa: E402
 from appcore.forecast import calibration   # noqa: E402
 
 COMMUNITY = pd.DataFrame({"lat": [19.0, 19.1, 19.3, 28.6, 19.05], "lon": [73.0, 73.1, 72.9, 77.2, 73.0],
@@ -32,6 +32,13 @@ def test_no_neighbours_is_old_behaviour():
     f, info = neighbour_factor(10.0, 77.0, COMMUNITY, k=3, max_km=300)
     assert info["n"] == 0 and f == 1.0
     assert calibration(D, {}, TODAY)["f"] == 1.0                                   # without location: f = 1
+
+
+def test_missing_table_is_old_behaviour():
+    # no community_f.csv yet (the normal case today): the app must still calibrate, with f = 1
+    empty = load_community(ROOT / "modellen" / "does_not_exist.csv")
+    assert neighbour_factor(19.05, 73.05, empty, k=3, max_km=300) == (1.0, {"n": 0, "km": []})
+    assert calibration(D, {}, TODAY, 19.05, 73.05, empty)["f"] == 1.0
 
 
 def test_new_user_gets_neighbours():

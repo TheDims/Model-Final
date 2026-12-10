@@ -31,7 +31,8 @@ def neighbour_factor(lat, lon, community, k=K_DEFAULT, max_km=None):
     community: DataFrame with columns lat, lon, f (the f of their last 4 weeks; NaN = no data).
     Returns (f, info). Without usable neighbours: f = 1 (as before) and info["n"] = 0.
     """
-    c = community.dropna(subset=["lat", "lon", "f"])
+    # numeriek maken: een lege tabel (geen community-bestand) heeft object-kolommen, en daar werkt isfinite niet op
+    c = community.reindex(columns=["lat", "lon", "f"]).apply(pd.to_numeric, errors="coerce").astype(float).dropna()
     c = c[np.isfinite(c.f) & (c.f > 0)]
     if not len(c):
         return 1.0, {"n": 0, "km": []}
