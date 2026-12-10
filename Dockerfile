@@ -29,14 +29,11 @@ CMD ["python", "-m", "streamlit", "run", "app/app.py", "--server.address=0.0.0.0
 
 # ---------- app + datasets ----------
 # Needs the data on your computer first (see data/README.md), then: python build_combined_dataset.py
-# The Kaggle files have no confirmed licence: push this image only to a PRIVATE registry, or build the
-# combined set without Kaggle (SOLAR_COMBINED_SOURCES=hkust,ukpv) and leave the Kaggle csv's out.
+# The Kaggle licence is "Data files (c) Original Authors" (not open): push this image only to a PRIVATE registry,
+# or remove data/Plant_*.csv, data/clean/ and data/combined/ before building a public one.
 FROM app AS app-data
-COPY --chown=solar data/combined/ data/combined/
-COPY --chown=solar data/clean/split70/ data/clean/split70/
-COPY --chown=solar data/extern/hkust/clean/hkust_15min.csv data/extern/hkust/clean/
-COPY --chown=solar data/extern/uk_pv/clean/ukpv_30min.parquet data/extern/uk_pv/clean/
-COPY --chown=solar data/extern/uk_pv/clean/ukpv_features_shift-30.parquet data/extern/uk_pv/clean/
+# everything in data/ that .dockerignore lets through (cleaned data, ERA5 caches, data/combined*/)
+COPY --chown=solar data/ data/
 # research scripts write tables and figures to resultaten/ and models to modellen/
 USER root
 RUN chown -R solar resultaten modellen

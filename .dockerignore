@@ -16,10 +16,11 @@ app/gebruiker/*
 # datasets: raw downloads and intermediate caches are never needed in an image
 data/clean/split30*
 data/extern/hkust/raw
-data/extern/hkust/*.csv
+data/extern/hkust/satelliet*
 data/extern/hkust/clean/taak8*
 data/extern/uk_pv/raw
-data/extern/uk_pv/weer
+data/extern/uk_pv/weer/dagvooruit
+data/extern/uk_pv/weer/horizon
 data/extern/uk_pv/clean/taak8*
 data/extern/uk_pv/clean/ukpv_horizon*
 data/extern/uk_pv/clean/ukpv_features_multimodel*

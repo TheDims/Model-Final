@@ -45,10 +45,11 @@ On Windows you can also double-click `start_app.bat`.
 |---|---|---|
 | **Results** of every step (tables `.csv`, figures `.png`, `samenvatting.json` = summary) | ✅ `resultaten/` | open in the browser |
 | ERA5 weather for the two Kaggle plants | ✅ `data/era5_*.csv` | open in the browser |
-| Kaggle – 2 solar plants in India, 34 days (2020) | ❌ licence not confirmed | Kaggle account, see [`data/README.md`](../data/README.md) |
+| Kaggle – 2 solar plants in India, 34 days (2020) | ❌ licence "Data files © Original Authors" | Kaggle account, see [`data/README.md`](../data/README.md) |
 | HKUST – 5 rooftop systems, Hong Kong 2021–2023 (CC0) | ❌ 296 MB | Dryad download, see `data/README.md` |
 | UK PV – 40 home systems, 2024–2025 (CC BY 4.0) | ❌ gated | Hugging Face account + token, see `data/README.md` |
-| **Combined dataset** (all three in one table, same columns) | ❌ built locally | `python build_combined_dataset.py`, or in the Docker image `solarhome-app-data` |
+| **Combined dataset** HKUST + UK PV (45 sites, 30 min, UTC, ERA5 weather for every site) | ✅ [`data/combined_public/`](../data/combined_public/) | daily csv opens in the browser; column guide in its README |
+| Combined dataset incl. the Kaggle plants (47 sites) | ❌ Kaggle licence | `python build_combined_dataset.py` on your own computer |
 
 ## Repository map (some names are Dutch)
 

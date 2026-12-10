@@ -38,7 +38,7 @@ The `Dockerfile` has two targets:
 | Image | Build | What is inside |
 |---|---|---|
 | `solarhome-app` | `docker build --target app -t solarhome-app .` | code, model files, results, app. No datasets. |
-| `solarhome-app-data` | first `python build_combined_dataset.py`, then `docker build --target app-data -t solarhome-app-data .` | the same + the cleaned Kaggle, HKUST and UK PV data + the combined dataset |
+| `solarhome-app-data` | first `python build_combined_dataset.py`, then `docker build --target app-data -t solarhome-app-data .` | the same + the cleaned Kaggle, HKUST and UK PV data + the full combined dataset (private use only) |
 
 Run a research script in the data image: `docker compose run --rm research python task10_neighbours.py`
 (results come back in `resultaten/`). The user's own data lives in the Docker volume `solarhome-user` (GDPR).
@@ -49,8 +49,11 @@ or build the combined set without Kaggle (`SOLAR_COMBINED_SOURCES=hkust,ukpv`) a
 
 Everything the scripts produced (tables, figures, summaries) is in `resultaten/` and can be opened on GitHub.
 The three datasets are **not** in the repository (licence, size, gated access); `data/README.md` says where to get
-each one. `build_combined_dataset.py` puts the three cleaned datasets into one table with the same columns:
-`data/combined/solar_combined.parquet` (1.33 million rows, 47 sites, 18 MB) and `solar_combined_sites.csv`.
+each one. `build_combined_dataset.py` puts the three datasets on one consistent basis (30 min, UTC, kW and kW per kWp,
+ERA5 weather for every site, one quality flag) and checks itself. The open part (HKUST + UK PV, 45 sites) is in the
+repository: **`data/combined_public/`** (30-min parquet, a daily csv that opens on GitHub, a site list and a
+README with every column). The version with the Kaggle plants stays local (`data/combined/`): the Kaggle licence is
+"Data files © Original Authors", not an open licence.
 
 **Dutch names:** file and folder names were chosen early in the project and are still Dutch (`fase` = phase,
 `taak` = task, `resultaten` = results, `modellen` = models, `stap` = step, `samenvatting` = summary, `validatie` =

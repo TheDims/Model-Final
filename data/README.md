@@ -38,14 +38,13 @@ These folders are in `.gitignore` (`data/extern/`). Download them yourself; the 
 Every person uses their **own** accounts and keys.
 
 ## Combined dataset (all three in one table)
-`python build_combined_dataset.py` (after the cleaning scripts) writes `data/combined/`:
+`python build_combined_dataset.py` (after the cleaning scripts and the ERA5 caches) puts the three datasets on one
+common basis: 30-min steps, time stamp = start of the interval in UTC, power in kW and per kWp, ERA5 weather and sun
+position for every site, one quality flag. It checks itself (time zones, units, duplicates) and stops if a check fails.
 
-- `solar_combined.parquet` – one row per site and time step, 1.33 million rows:
-  `source` (kaggle_india / hkust_hongkong / ukpv_uk), `site_id`, `datetime_utc`, `datetime_local`, `step_min`
-  (15 or 30), `power_kw`, `power_per_kwp`, `irradiance_sensor_wm2` (Kaggle and HKUST only), `air_temp_c`,
-  `module_temp_c` (Kaggle only), `quality_ok` (no outage / fault period / known bad data).
-- `solar_combined_sites.csv` – one row per site (47): latitude, longitude, kWp, tilt, azimuth, period, licence.
-
-UK PV times mark the end of the half hour (energy of the 30 minutes before). Kaggle plant locations and sizes are
-estimates. `SOLAR_COMBINED_SOURCES=hkust,ukpv` leaves the Kaggle data out (for sharing). The Docker image
-`solarhome-app-data` contains this folder and the cleaned datasets (see the main README).
+- **`data/combined_public/`** – HKUST + UK PV, 45 sites. These two licences allow sharing with attribution, so this
+  folder is in the repository. Column description and rules: `data/combined_public/README.md`.
+  Rebuild: `SOLAR_COMBINED_SOURCES=hkust,ukpv python build_combined_dataset.py` (PowerShell:
+  `$env:SOLAR_COMBINED_SOURCES = "hkust,ukpv"`).
+- **`data/combined/`** – the same plus the 2 Kaggle plants (47 sites). Only on your own computer (git ignores it):
+  the Kaggle licence is "Data files © Original Authors", not an open licence.
