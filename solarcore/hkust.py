@@ -180,7 +180,7 @@ def add_era5(clean, hourly, elev, rad_shift_min):
 
 
 def capacity(train):
-    """Capaciteit per station = 99e percentiel van de opwek overdag, alleen uit de training (BESLISSINGEN #27)."""
+    """Capaciteit per station = 99e percentiel van de opwek overdag, alleen uit de training (DECISIONS #27)."""
     return train[train.COSZ > MIN_COSZ].groupby("PLANT").P_KW.quantile(CAPACITY_QUANTILE)
 
 

@@ -75,7 +75,7 @@ def hourly_to_15min(hourly, lat, lon, elev, rad_shift_min=0, tz=TZ):
     out["ZENITH"], out["AZIMUTH"] = sp.apparent_zenith.values, sp.azimuth.values
     # bewust twee: COSZ (echte zenit) = dag/nacht-masker, zoals features.add_solar (Kaggle) en HKUST;
     # cosz (schijnbare zenit, met lichtbreking) voor de natuurkunde (DNI hieronder).
-    # Let op: ukpv.model_frame (UK, eindmodel v2) gebruikt de schijnbare zenit voor COSZ; het verschil zit
+    # Let op: ukpv.model_frame (UK, eindmodel) gebruikt de schijnbare zenit voor COSZ; het verschil zit
     # alleen in de minuten rond zonsopkomst/-ondergang (onder MIN_COSZ = 0,02 vrijwel geen opwek)
     out["COSZ"] = np.cos(np.deg2rad(sp.zenith.values)).clip(0)
     cosz = np.cos(np.deg2rad(out.ZENITH)).clip(0)
@@ -105,7 +105,7 @@ def wash_days(index, every=None, done=(), anchor=WASH_ANCHOR):
 def soiling_loss(hourly, grid, p=PARAMS, tz=TZ):
     """Kimber: stofverlies per kwartier; regen >= 6 mm/dag spoelt schoon. Optioneel (app) handmatig schoonmaken:
     p['wash_every_days'] (schema) en p['wash_dates'] (echte schoonmaakdatums). Geen van beide = alleen regen,
-    zoals in het onderzoek (overgenomen uit V5 physics.py; schema niet meer vanaf 'vandaag', BESLISSINGEN #71)."""
+    zoals in het onderzoek (overgenomen uit V5 physics.py; schema niet meer vanaf 'vandaag', DECISIONS #71)."""
     r = hourly.set_index("DATE_TIME").precipitation.fillna(0)
     r.index = r.index.tz_localize(tz)
     wash = None

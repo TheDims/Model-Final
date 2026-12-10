@@ -86,7 +86,7 @@ LADDER_FASE3 = {
     "LR GHI (ERA5)": (["GHI_W"], _lr, (0, 1, 1)),
     "LR POA (straling op het paneel)": (["POA"], _lr, (0, 1, 1)),
     "LR EFF_T (POA + reflectie, spectrum, stof, temp.)": (["EFF_T"], _lr, (0, 1, 1)),
-    # e5 (uit V4, BESLISSINGEN #18): LR met intercept op EFF_T, KT_POA, CS_POA en de zonnestand
+    # e5 (uit V4, DECISIONS #18): LR met intercept op EFF_T, KT_POA, CS_POA en de zonnestand
     "e5: EFF_T, KT_POA, CS_POA, COSZ (LR met intercept)": (["EFF_T", "KT_POA", "CS_POA", "COSZ"], _lr, (0, 4, 4)),
     "e6: EFF_T x (a + b KT_POA), zonder intercept": (E6, lambda: LinearRegression(fit_intercept=False), (0, 2, 2)),
     "Ridge e6 (zonder intercept)": (E6, _ridge0, (0, 2, 2)),

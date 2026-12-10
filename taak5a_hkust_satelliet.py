@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Wolken via de satelliet  -  HKUST: Himawari-straling i.p.v. ERA5 als "weer achteraf" (BESLISSINGEN #46)
+Wolken via de satelliet  -  HKUST: Himawari-straling i.p.v. ERA5 als "weer achteraf" (DECISIONS #46)
 =======================================================================================================
 Model Final - SolarHome Forecast (MADS4E, ISEP)
 
@@ -113,7 +113,7 @@ for name, df in (("tijdverschuiving", shift), ("validatie_2022", val), ("test_20
                  ("test_2023_per_station", station), ("bootstrap_verschillen", boot_d)):
     df.round(4).to_csv(OUT / f"{name}.csv")
 (OUT / "samenvatting.json").write_text(json.dumps({
-    "vraag": "satelliet (Himawari) vs ERA5 als weer achteraf (BESLISSINGEN #46)", "satelliet_verschuiving_min": SAT_SHIFT,
+    "vraag": "satelliet (Himawari) vs ERA5 als weer achteraf (DECISIONS #46)", "satelliet_verschuiving_min": SAT_SHIFT,
     "controle": check, "validatie_2022": val.round(4).to_dict("index"), "test_2023": test.round(4).to_dict("index"),
     "winst_pp": round(float(gain), 3), "regel_gehaald": bool(gain >= BETTER_PP)}, indent=2, ensure_ascii=False,
     default=float), encoding="utf-8")

@@ -61,7 +61,7 @@ sp = day_split(clean.DATE_TIME)
 print(f"\nRun {RUN_NAME} | split: {sp['n_dagen']} dagen -> training {sp['n_opzet']} dagen ({sp['opzet_van_tot'][0]} t/m "
       f"{sp['opzet_van_tot'][1]}), test {sp['n_test']} dagen ({sp['test_van_tot'][0]} t/m {sp['test_van_tot'][1]})")
 
-# plant-brede dips (BESLISSINGEN #10, toegevoegd 28 okt na fase 1): verhouding alleen uit de opzetdagen
+# plant-brede dips (DECISIONS #10, toegevoegd 28 okt na fase 1): verhouding alleen uit de opzetdagen
 clean, dip_k = flag_dips(clean, range(1, sp["n_opzet"] + 1))
 for p in PLANTS:
     stats[f"Plant {p}"]["dip_kwartieren"] = int(clean[clean.PLANT == p].DIP.sum())

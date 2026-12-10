@@ -13,13 +13,13 @@ roof. f mainly captures the error of the weather model in this region and season
 strongly on the season), and that error is almost the same for neighbours.
 
 TEST IN HINDSIGHT (the UK test period Jul 2024 - Mar 2025 has been viewed before; setup fixed before running,
-decision #76 in BESLISSINGEN.md):
+decision #76 in DECISIONS.md):
   * every house is made "new" in every test week: it has no data itself, the other 39 houses do;
   * A   f = 1                                    (current app without data)
     B   f = mean of the k = 3 nearest houses     (great-circle distance, only neighbours that have an f)
     B*  the same with k = 1 / 5 / 10, and weighted by 1/distance
     C   f = median of all other houses           (control: does "nearby" matter, or just "other users"?)
-    D   f from the house's own 4 weeks           (current v2 after 4 weeks; reference, not a new house)
+    D   f from the house's own 4 weeks           (current final model after 4 weeks; reference, not a new house)
   * also the first weeks: own f from 1 / 2 / 3 weeks, alone or blended with the neighbours (weight N/4);
   * same rows for all variants, day-ahead (ECMWF forecast made 24 h earlier), pvlib x f without blending with
     the mean day (a new house has no mean day yet). Bootstrap over test days (90 %).

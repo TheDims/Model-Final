@@ -5,7 +5,10 @@ Student project of the **Minor in Applied Data Science for Engineering (MADS4Eng
 
 **Team:** Woohyun Jin, Dimme Plug, Johannes Norrgård
 **Project report (wiki):** <https://www.mads4e2026-wiki1.dee.isep.ipp.pt/doku.php?id=report>
-**Full documentation (English):** [`README.md`](../README.md) · decision log: [`BESLISSINGEN.md`](../BESLISSINGEN.md)
+**Documentation:** [setup and overview](../README.md) · [all results](../docs/RESULTS.md) ·
+[decision log](../DECISIONS.md) · [user guide](../app/user_guide.html) · [data sources](../data/README.md) ·
+[data publication](../docs/DATA_PUBLICATION.md) · [app code (UI handoff)](../docs/UI_HANDOFF.md) ·
+[working rules](../CONTRIBUTING.md) · [licence (MIT)](../LICENSE)
 
 ---
 
@@ -36,7 +39,7 @@ On Windows you can also double-click `start_app.bat`.
 | Model | Where | Test result (day-ahead nRMSE) |
 |---|---|---|
 | **Final model** (pvlib × f + blending + band) | the app, `modellen/model_final_v2.joblib` | **14.3 %** on 40 UK homes (Jul 2024 – Mar 2025), real ECMWF forecasts |
-| Linear regression on irradiance on the panel (POA), run 2 | the report, `modellen/model_final_split70.joblib` | 14 % on Kaggle test days 25–34 (ERA5) |
+| Linear regression on irradiance on the panel (POA), run 2 | the report, `modellen/model_final_split70.joblib` | 14.3 % on Kaggle test days 25–34 (ERA5, weather in hindsight) |
 | New house: f = 1 → f from 3 neighbours | Task 10 | 17.5 % → **14.9 %** (own 4 weeks: 14.3 %) |
 
 ## The data – what you can open directly on GitHub
@@ -56,12 +59,14 @@ On Windows you can also double-click `start_app.bat`.
 | Name | Meaning |
 |---|---|
 | `fase0_data.py` … `fase4_eindmodel.py` | phase 0–4 of the pipeline (CRISP-DM): data → benchmark → forecasting → weather model → final model |
-| `taak5a_hkust_*.py`, `taak5b_ukpv_*.py`, `taak6…9_*.py` | task 5–9: external validation (Hong Kong, UK), Faiman fit, teacher feedback, figures |
+| `taak5a_hkust_*.py`, `taak5b_ukpv_*.py` | task 5 (and 7): external validation in Hong Kong and the UK, day-ahead and horizon |
+| `taak6_faiman.py`, `taak8_*.py`, `taak9_*.py` | task 6: panel temperature · task 8: teachers' tips and features · task 9: figures for the report |
 | `task10_neighbours.py` | task 10: nearest-neighbour start for a new user |
-| `eindmodel_v2.py` | final model (test + save) |
+| `eindmodel_v2.py` | final model (test + save; `eindmodel` = final model) |
 | `solarcore/` | shared code: config, physics (pvlib), weather, models, evaluation |
 | `app/` | Streamlit app (`gebruiker/` = the user's own data, stays local) |
-| `modellen/` | saved models · `resultaten/` = results · `BESLISSINGEN.md` = decision log · `AGENTS.md` = working rules |
+| `modellen/` | saved models (`model_final_v2.joblib` = the final model) · `resultaten/` = results |
+| `build_combined_dataset.py` | the three datasets in one consistent table |
 | `samenvatting.json` = summary · `stap` = step · `validatie` = validation · `vouw` = fold · `dagvooruit` = day-ahead | |
 
 ## Limitations
@@ -73,4 +78,4 @@ On Windows you can also double-click `start_app.bat`.
 ## Data and software
 Kaggle "Solar Power Generation Data" (Ani Kannal) · HKUST rooftop PV (Dryad, CC0) · Open Climate Fix UK PV
 (Sheffield Solar, CC BY 4.0) · weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), ERA5 from the
-Copernicus Climate Change Service · pvlib, scikit-learn, pandas, NumPy, Streamlit. Licence of the code: MIT.
+Copernicus Climate Change Service · pvlib, scikit-learn, pandas, NumPy, Streamlit. Licence of the code: MIT ([`LICENSE`](../LICENSE)).

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-TAAK 8 - Feedback pitch week 9: helpen deze tips eindmodel v2? (BESLISSINGEN #67-#70, herzien in #75)
+TAAK 8 - Feedback pitch week 9: helpen deze tips eindmodel? (DECISIONS #67-#70, herzien in #75)
 =====================================================================================================
 Twee datasets, zelfde varianten, zelfde regel:
   UK PV   40 huizen, dag-vooruit (ECMWF dag 1). Training 6 mrt - 30 jun 2024, test 1 jul 2024 - 31 mrt 2025.
   HKUST   5 stations Hong Kong, ERA5 (weer achteraf). Training 2021-2022, test 2023 (alle seizoenen in de training).
-Referentie = eindmodel v2 (pvlib x f uit 4 weken, gemengd met de gemiddelde dag). Elke variant verandert ÉÉN ding:
+Referentie = eindmodel (pvlib x f uit 4 weken, gemengd met de gemiddelde dag). Elke variant verandert ÉÉN ding:
   T1  decision tree i.p.v. lineaire regressie (heeft training nodig, geen cold start)
   T2  decision tree als keuzeschakelaar: per tijdstap v2 (pvlib x f) of de gemiddelde dag van het huis
   T3  v2 + decision tree op de restfout
@@ -20,9 +20,9 @@ Regel (#67): overnemen als test >= 0,3 pp lager dan v2 en het 90 %-bootstrapinte
 Herzien na de code-review (#75):
   - twee scenario's voor wanneer de dagopbrengst bekend is (config TAAK8_SCENARIOS): 'avond' (voorspelling om
     21:00, vandaag bekend) en 'strikt' (24 uur vooruit, vandaag nog niet af). Alle varianten, ook de wekelijkse
-    v2-referentie, gebruiken alleen dagen tot en met (doeldag - lag);
+    eindmodel-referentie, gebruiken alleen dagen tot en met (doeldag - lag);
   - keuzes binnen een familie (F1-venster, S2-halfwaardetijd, B1-q, boomdiepte) alleen op de validatie;
-  - menggewicht en v2-feature in de validatie alleen uit data vóór de validatieperiode;
+  - menggewicht en eindmodel-feature in de validatie alleen uit data vóór de validatieperiode;
   - opvulwaarden alleen uit de training; random_state uit config; perioden in samenvatting.json;
   - cache zonder kalibratie (die wordt elke run opnieuw berekend).
 Runnen: F5 in Spyder of VS Code (Anaconda). Eerst de UK- en HKUST-scripts (cache). Argument 'hkust' = HKUST.
@@ -64,7 +64,7 @@ def end_of(day):
 
 
 def add_v2_stats(data, lag):
-    """Wekelijkse v2-kalibratie (f, c, K uit de 4 weken ervoor). De week waarmee gekalibreerd wordt is die van
+    """Wekelijkse eindmodel-kalibratie (f, c, K uit de 4 weken ervoor). De week waarmee gekalibreerd wordt is die van
     (doeldag - (lag - 1)): bij lag 1 telt de dag van gisteren mee, bij lag 2 niet (zie TAAK8_SCENARIOS)."""
     data = data.copy()
     data["WEEK"] = data.DATE_TIME.dt.to_period("W-SUN")
@@ -287,7 +287,7 @@ def run_all(base, dataset, start, trm, te, folds, valm):
 
 # %% 1. UK PV (dag-vooruit, echte voorspellingen)
 def uk_frame():
-    """Basistabel UK (zonder v2-kalibratie). Cache per tijdverschuiving en einde training (bepaalt CAP)."""
+    """Basistabel UK (zonder eindmodel-kalibratie). Cache per tijdverschuiving en einde training (bepaalt CAP)."""
     from solarcore.ukpv import chosen_systems, model_frame
     shift = json.loads((UKPV_RESULTS / "stap3_tests" / "samenvatting.json").read_text(encoding="utf-8"))["tijdverschuiving_min"]
     cache = UKPV_CLEAN / f"taak8_base_shift{shift}_tr{UKPV_TRAIN_END}.parquet"
@@ -315,7 +315,7 @@ if __name__ == "__main__" and "hkust" not in sys.argv:
 
 # %% 2. HKUST (Hong Kong, 3 jaar, ERA5 = weer achteraf)
 def hk_frame():
-    """Basistabel HKUST (zonder v2-kalibratie). Cache per tijdverschuiving en testjaar (bepaalt CAP)."""
+    """Basistabel HKUST (zonder eindmodel-kalibratie). Cache per tijdverschuiving en testjaar (bepaalt CAP)."""
     from solarcore.hkust import load_clean, load_era5_hk, add_era5, capacity, pvlib_ac_kw
     from solarcore.physics import PARAMS
     shift = json.loads((HKUST_RESULTS / "stap3_tests" / "samenvatting.json").read_text(encoding="utf-8"))["tijdverschuiving_min"]

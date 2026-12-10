@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-De app testen met de persona's (Streamlit AppTest)  -  eindmodel v2 (BESLISSINGEN #60)
+De app testen met de persona's (Streamlit AppTest)  -  eindmodel (DECISIONS #60)
 ======================================================================================
 Draait app.py zonder browser, voor elke persona van de wiki (Design Thinking) en elke pagina.
 Controleert: geen foutmelding of crash, en wat de persona nodig heeft.
@@ -89,7 +89,7 @@ for persona, s in PERSONAS.items():
                       ("rest onder 'Meer details'", tr("more_details", lang) in text)]
         if page == "forecast" and persona.startswith("Rahul"):
             checks = [("'How accurate' aanwezig", tr("how", lang) in text),
-                      (f"v2-dagfout {ERR}% getoond", f"**{ERR}%**" in text),
+                      (f"eindmodel-dagfout {ERR}% getoond", f"**{ERR}%**" in text),
                       (f"gemiddelde dag {BASE}% getoond", f"**{BASE}%**" in text)]
         if page == "home" and persona.startswith("Lakshmi"):
             checks = [("Hindi", tr("best_now", "hi") in text)]
@@ -115,7 +115,7 @@ write_log(0)
 # %% 3. Forecast-pagina in alle talen
 for lang in LANGS:
     text, errors = run_page({"lang": lang}, "forecast")
-    rows.append({"scenario": f"taal {lang}", "pagina": "forecast", "check": "geen fout + v2-scores",
+    rows.append({"scenario": f"taal {lang}", "pagina": "forecast", "check": "geen fout + eindmodel-scores",
                  "ok": not errors and f"**{ERR}%**" in text, "detail": "; ".join(errors)[:200]})
 
 # %% 4. Verbruik uit een lijst apparaten (feedback meeting 10): settings, usage en tips zonder fout

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Live voorspelling voor elke locatie in India met eindmodel v2 (BESLISSINGEN #53, #60)
+Live voorspelling voor elke locatie in India met eindmodel (DECISIONS #53, #60)
 ====================================================================================
-Overgenomen uit V5 solarhome/forecast.py (zelfde functies voor de app); het model is nu eindmodel v2:
+Overgenomen uit V5 solarhome/forecast.py (zelfde functies voor de app); het model is nu eindmodel:
   1. weersvoorspelling van Open-Meteo (+ de afgelopen 45 dagen: regen -> stof, en kalibratie);
   2. natuurkunde (solarcore/physics.py, dezelfde code als bij het trainen): pvlib met kWp, dakhoek, richting
      en de eigen setup van het huis -> PHYS_KW;
@@ -38,7 +38,7 @@ FALLBACK = {"versie": "fallback", "params": PARAMS, "rad_shift_min": -30, "min_c
 
 
 def load_model():
-    """Eindmodel v2 (solarcore/config.py: APP_MODEL_FILE); ontbreekt het bestand -> FALLBACK."""
+    """Eindmodel (solarcore/config.py: APP_MODEL_FILE); ontbreekt het bestand -> FALLBACK."""
     global _MODEL
     if _MODEL is None:
         _MODEL = joblib.load(MODEL_FILE) if MODEL_FILE.exists() else FALLBACK
@@ -87,7 +87,7 @@ def _today():
 
 
 def calibration(d, measured, today, lat=None, lon=None, community=None):
-    """v2-kalibratie uit de ingevulde dagopbrengst (kWh) van de 4 weken vóór deze week (maandag):
+    """eindmodel-kalibratie uit de ingevulde dagopbrengst (kWh) van de 4 weken vóór deze week (maandag):
     f = som gemeten / som pvlib; c = som gemeten / som heldere hemel (gemiddelde dag = c x CS_GHI).
     shortcut: dagtotalen i.p.v. kwartieren (de app vraagt alleen kWh per dag); bij kwartierdata -> v2.week_stats.
 

@@ -34,7 +34,7 @@ def metrics(y, yhat, meta):
 
 
 def choose(tab, eenvoud, fold_cols):
-    """Keuzeregel (BESLISSINGEN #2). tab: per model 'nRMSE_%' (gemiddeld) + kolommen per vouw;
+    """Keuzeregel (DECISIONS #2). tab: per model 'nRMSE_%' (gemiddeld) + kolommen per vouw;
     eenvoud: model -> (complex 0/1, ruwe inputs, features). Geeft (keuze, motivatie)."""
     from .config import TIE_PP, COMPLEX_PP
     cand = tab.loc[list(eenvoud)]

@@ -37,7 +37,7 @@ def render():
         html(f'<div class="card"><div class="label">{lab}</div><div class="mid">{val}</div>'
              f'<div class="small">{sm}</div></div>', col)
 
-    # eindmodel v2: hoe goed is de voorspelling al afgestemd op dit huis?
+    # eindmodel: hoe goed is de voorspelling al afgestemd op dit huis?
     cal = meta["calib"]
     if cal["fallback"]:
         st.warning(t("model_fallback"))
@@ -88,7 +88,7 @@ def render():
             html(f'<div class="card"><div class="label">{name}</div><div style="font-size:21px;font-weight:700">'
                  f'{val}</div><div class="small">{txt}</div></div>', col)
 
-    # hoe nauwkeurig: scores van eindmodel v2 (UK-test, resultaten/taak5/ukpv/eindmodel_v2/model_info_v2.json)
+    # hoe nauwkeurig: scores van eindmodel (UK-test, resultaten/taak5/ukpv/eindmodel_v2/model_info_v2.json)
     info = model_info()
     da = info.get("dagvooruit", {})
     pick = lambda prefix: next((v for k, v in da.items() if k.startswith(prefix)), {})   # noqa: E731

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-TAAK 5b - stap 4  -  UK PV: horizon mengen met de gemiddelde dag (BESLISSINGEN #41, ACHTERAF)
+TAAK 5b - stap 4  -  UK PV: horizon mengen met de gemiddelde dag (DECISIONS #41, ACHTERAF)
 =============================================================================================
 Model Final - SolarHome Forecast (MADS4E, ISEP)
 
@@ -79,7 +79,7 @@ print(f"Regel #41 gehaald op dag 1-{max(TRAINED)}:", bool(res.loc[TRAINED, "meng
       "| dag 11-15 (gewicht doorgetrokken):", bool(res.loc[~res["w uit training"], "mengen beter (regel #41)"].all()))
 res.round(4).to_csv(OUT / "horizon_mengen.csv")
 (OUT / "samenvatting.json").write_text(json.dumps(
-    {"taak": "5b stap 4 - horizon mengen (ACHTERAF, BESLISSINGEN #41)", "gewichten": w.round(4).to_dict(),
+    {"taak": "5b stap 4 - horizon mengen (ACHTERAF, DECISIONS #41)", "gewichten": w.round(4).to_dict(),
      "per_dag": res.round(4).to_dict("index"), "gemiddeld": overall,
      "regel_gehaald_dag_1_10": bool(res.loc[TRAINED, "mengen beter (regel #41)"].all())}, indent=2, ensure_ascii=False, default=float),
     encoding="utf-8")

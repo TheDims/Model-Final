@@ -52,7 +52,7 @@ base = pd.read_csv(CLEAN_FILE, parse_dates=["DATE_TIME"])
 base = add_clearsky(add_solar(add_time(base))).sort_values(["PLANT", "DATE_TIME"]).reset_index(drop=True)
 sp = day_split(base.DATE_TIME)
 N_SETUP, N_DAYS = sp["n_opzet"], sp["n_dagen"]
-VAL = [(range(1, last + 1), tuple(val)) for last, val in fold_days(N_SETUP)]   # BESLISSINGEN #17
+VAL = [(range(1, last + 1), tuple(val)) for last, val in fold_days(N_SETUP)]   # DECISIONS #17
 TR_TXT, TE_TXT = f"dag 1-{N_SETUP}", f"dag {N_SETUP + 1}-{N_DAYS}"
 print(f"Run {RUN_NAME} | training {TR_TXT}, test {TE_TXT}")
 

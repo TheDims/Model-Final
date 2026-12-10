@@ -1,5 +1,5 @@
 {
-  "vraag": "satelliet (Himawari) vs ERA5 als weer achteraf (BESLISSINGEN #46)",
+  "vraag": "satelliet (Himawari) vs ERA5 als weer achteraf (DECISIONS #46)",
   "satelliet_verschuiving_min": 10,
   "controle": {
     "r_sensor_satelliet": 0.9291521235340232,

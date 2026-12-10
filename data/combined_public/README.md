@@ -1,7 +1,7 @@
 # Combined PV dataset (public version)
 
 Measured solar power of **45 PV systems** from two open datasets, put on one common basis so that every row means
-the same thing for every site. Made with `build_combined_dataset.py` (decisions #79–#80 in `BESLISSINGEN.md`).
+the same thing for every site. Made with `build_combined_dataset.py` (decisions #79–#80 in `DECISIONS.md`).
 
 | Source | Sites | Period | Original step | Licence |
 |---|---|---|---|---|

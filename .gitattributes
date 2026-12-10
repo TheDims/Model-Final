@@ -1,4 +1,4 @@
-# Zelfde regeleindes voor iedereen (Windows en Mac): tekst in de repo met LF
+# Same line endings for everyone (Windows and Mac): text is stored in the repository with LF
 * text=auto
 *.png binary
 *.joblib binary

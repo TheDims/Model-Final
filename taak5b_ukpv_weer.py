@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-TAAK 5b - stap 2  -  UK PV: weer achteraf (ERA5) en archief-weersvoorspellingen ophalen (BESLISSINGEN #37)
+TAAK 5b - stap 2  -  UK PV: weer achteraf (ERA5) en archief-weersvoorspellingen ophalen (DECISIONS #37)
 =========================================================================================================
 Model Final - SolarHome Forecast (MADS4E, ISEP)
 

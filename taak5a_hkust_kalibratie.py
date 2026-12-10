@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-TAAK 5a - stap 4  -  Kalibratietest "nieuw huis": hoeveel weken eigen meetdata zijn nodig? (BESLISSINGEN #31)
+TAAK 5a - stap 4  -  Kalibratietest "nieuw huis": hoeveel weken eigen meetdata zijn nodig? (DECISIONS #31)
 ==============================================================================================================
 Model Final - SolarHome Forecast (MADS4E, ISEP)
 
@@ -128,7 +128,7 @@ print("\nNiveaufactor f (pvlib) per station, gemiddeld over installatiedata:")
 print(ferr.groupby("station").mean().round(3).to_string())
 agg.to_csv(OUT / "kalibratie_samenvatting.csv")
 ferr.round(4).to_csv(OUT / "kalibratie_factor_pvlib.csv")
-summary = {"taak": "5a stap 4 - kalibratietest nieuw huis (ACHTERAF, BESLISSINGEN #31)", "tijdverschuiving_min": RAD_SHIFT,
+summary = {"taak": "5a stap 4 - kalibratietest nieuw huis (ACHTERAF, DECISIONS #31)", "tijdverschuiving_min": RAD_SHIFT,
            "installatiedata": [str(d.date()) for d in STARTS], "evaluatie_weken": EVAL, "kalibratie_weken": WEEKS,
            "gemiddelde_nRMSE": {m: tab.loc[m].round(3).to_dict() for m in tab.index},
            "orakel_nRMSE": round(oracle, 3), "genoeg_weken": enough}
@@ -149,7 +149,7 @@ ax.legend(fontsize=7)
 save(fig, OUT / "01_kalibratie_weken.png")
 print("klaar:", OUT)
 
-# %% 4. Doorlopend kalibreren (BESLISSINGEN #42, ACHTERAF): elke evaluatieweek f uit de laatste N weken
+# %% 4. Doorlopend kalibreren (DECISIONS #42, ACHTERAF): elke evaluatieweek f uit de laatste N weken
 ROLL = [2, 4, 8, None]
 ROLLN = {n: f"pvlib x f, doorlopend (laatste {n} wk)" if n else "pvlib x f, doorlopend (alles sinds installatie)"
          for n in ROLL}

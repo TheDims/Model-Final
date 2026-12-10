@@ -8,6 +8,7 @@
 .idea
 .spyproject
 .env
+AGENTS.md
 CLAUDE.md
 PROMPT_*.md
 # user data stays on the computer (GDPR); mounted as a volume instead

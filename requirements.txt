@@ -1,4 +1,4 @@
-# Versions tested on 2 Dec 2026 (Python 3.12, Windows): app/test_app.py 56 of 56 checks OK.
+# Versions tested on 2 Dec 2026 (Python 3.12, Windows): app/test_app.py all checks OK. 10 Dec 2026: 62 of 62 OK on Python 3.13 with pandas 2.3 / streamlit 1.51 (Anaconda).
 # 10 Dec 2026: same set with scikit-learn 1.7.2 tested on Python 3.13 (Linux + Docker): app/test_usage.py, app/test_neighbours.py OK.
 pandas==3.1.1
 numpy==2.5.5
@@ -9,7 +9,7 @@ pvlib==0.16.1
 statsmodels==0.15.0
 scipy==1.18.1
 pyarrow==26.0.1
-rdflib==7.6.0   # TAAK 5a: Brick-metadata HKUST (.ttl)
-polars==2.1.0   # TAAK 5b: UK PV streamen van Hugging Face
+rdflib==7.6.0   # Task 5a: HKUST Brick metadata (.ttl)
+polars==2.1.0   # Task 5b: streaming UK PV from Hugging Face
 streamlit==1.67.0   # app (app/app.py)
-plotly==7.1.0   # grafieken in de app
+plotly==7.1.0   # charts in the app

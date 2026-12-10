@@ -9,7 +9,7 @@ Doel van 5b: echte dag-vooruit-fout (TAAK 4b) en horizon dag 1-15 (TAAK 7) met a
 India: dit test het VOORSPELLEN, niet de locatie.
 
 Wat dit script doet (nog GEEN model):
-  1. metadata + bad_data.csv; filter op huisgrootte, dakhoek, richting, periode (BESLISSINGEN #33);
+  1. metadata + bad_data.csv; filter op huisgrootte, dakhoek, richting, periode (DECISIONS #33);
   2. per maand tellen hoeveel halve uren elk systeem heeft (alleen kolom ss_id, snel) -> complete systemen;
   3. een pool van 150 kandidaten ophalen (polars, alleen die ss_id's) en de kwaliteit checken (README-advies);
   4. 40 systemen kiezen, verspreid over 5 breedtebanden, max. 1 per locatie; opslaan als parquet.

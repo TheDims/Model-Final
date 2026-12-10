@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-TAAK 6  -  Faiman-fit: paneeltemperatuur afstemmen en vergelijken met de standaardwaarden (BESLISSINGEN #44)
+TAAK 6  -  Faiman-fit: paneeltemperatuur afstemmen en vergelijken met de standaardwaarden (DECISIONS #44)
 ==========================================================================================================
 Model Final - SolarHome Forecast (MADS4E, ISEP)
 
@@ -143,7 +143,7 @@ print(f"\nRegel (gefit >= {TOL_PP} pp beter dan standaard):", verdict)
 k_temp.round(4).to_csv(OUT / "kaggle_moduletemperatuur.csv"); k_pow.round(4).to_csv(OUT / "kaggle_vermogen.csv")
 grid.round(4).to_csv(OUT / "hkust_rooster_validatie.csv", index=False); h_piv.round(4).to_csv(OUT / "hkust_test_2023.csv")
 (OUT / "samenvatting.json").write_text(json.dumps({
-    "taak": "6 - Faiman-fit (BESLISSINGEN #44)", "standaard": {"u0": U0, "u1": U1, "wind_hoogtefactor": WH},
+    "taak": "6 - Faiman-fit (DECISIONS #44)", "standaard": {"u0": U0, "u1": U1, "wind_hoogtefactor": WH},
     "kaggle_fit": {k: list(map(float, v)) for k, v in VARIANTS.items()},
     "kaggle_temperatuur": k_temp.round(4).to_dict("index"), "kaggle_vermogen": k_pow.round(4).to_dict("index"),
     "hkust_beste": {k: list(map(float, v)) for k, v in best.items()},

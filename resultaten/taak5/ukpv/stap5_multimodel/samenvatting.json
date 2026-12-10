@@ -1,5 +1,5 @@
 {
-  "taak": "5b stap 5 - meerdere weermodellen (BESLISSINGEN #52)",
+  "taak": "5b stap 5 - meerdere weermodellen (DECISIONS #52)",
   "keuze": "LR gemiddelde POA (3 modellen)",
   "motivatie": "laagste nRMSE: 'LR op 3 POA's' (16.13 %); het beste model is geen complex model. Binnen 0.5 pp: ['LR gemiddelde POA (3 modellen)', \"LR op 3 POA's\"] -> eenvoudigste: 'LR gemiddelde POA (3 modellen)' (16.34 %)",
   "validatie": {

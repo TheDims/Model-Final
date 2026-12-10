@@ -44,7 +44,7 @@ def weather(lat, lon):
 
 @st.cache_data(ttl=REFRESH_S, show_spinner=False)
 def solar(lat, lon, kwp, tilt, az, ov_json, measured_json="{}"):
-    """v2-voorspelling; measured_json = ingevulde dagopbrengst {datum: kWh} voor de kalibratie (f)."""
+    """eindmodel-voorspelling; measured_json = ingevulde dagopbrengst {datum: kWh} voor de kalibratie (f)."""
     hourly, elev, _, _ = weather(lat, lon)
     measured = {pd.Timestamp(k).date(): v for k, v in json.loads(measured_json).items()}
     d, p, cal = simulate_location(lat, lon, kwp, tilt, az, hourly, elev, json.loads(ov_json), measured=measured)
