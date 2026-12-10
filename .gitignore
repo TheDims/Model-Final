@@ -6,6 +6,10 @@ data/Plant_*_Weather_Sensor_Data.csv
 data/clean/
 # Externe datasets (TAAK 5): groot, zelf te downloaden (zie README)
 data/extern/
+# Combined dataset (contains the Kaggle data): build it with build_combined_dataset.py
+data/combined/
+# Neighbour table of real users (TASK 10): never in git; only the example goes along
+modellen/community_f.csv
 # App: gegevens van de gebruiker blijven lokaal (NFR5, GDPR); alleen het lege voorbeeld gaat mee
 app/gebruiker/*
 !app/gebruiker/mijn_panelen.example.json

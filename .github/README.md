@@ -5,80 +5,71 @@ Student project of the **Minor in Applied Data Science for Engineering (MADS4Eng
 
 **Team:** Woohyun Jin, Dimme Plug, Johannes Norrgård
 **Project report (wiki):** <https://www.mads4e2026-wiki1.dee.isep.ipp.pt/doku.php?id=report>
-
-> The detailed documentation (`README.md`, `BESLISSINGEN.md`, `AGENTS.md`) is written in **Dutch**.
-> This page is a short English overview.
+**Full documentation (English):** [`README.md`](../README.md) · decision log: [`BESLISSINGEN.md`](../BESLISSINGEN.md)
 
 ---
 
+## Try it in 1 minute
+
+**With Docker** (no Python needed):
+```
+git clone https://github.com/TheDims/Model-Final.git
+cd Model-Final
+docker compose up
+```
+Open <http://localhost:8501>. The app needs internet for the live weather forecast (Open-Meteo).
+
+**With Python 3.12 or 3.13:**
+```
+python -m pip install -r requirements.txt
+python -m streamlit run app/app.py
+```
+On Windows you can also double-click `start_app.bat`.
+
 ## What it does
-1. Learns how solar power depends on the weather, using 34 days of data from two solar plants in India (Kaggle).
-2. Replaces the plant's own sensor with a weather model (**ERA5**), because a household only has a weather service.
-3. Turns this into a forecast for a house: `kW = FRAC × kWp × factor × losses`, with a likely range (P10–P90).
+1. **Physics first:** pvlib turns the weather forecast into power for the user's roof (kWp, tilt, orientation).
+2. **Level factor f** = measured / pvlib over the user's last 4 weeks, updated every week. It corrects the error of the
+   weather model and the house's own losses.
+3. **New user without data:** f = mean of the **3 nearest users** of the system (Task 10, new). Without neighbours f = 1.
+4. Blended with an average day for days further ahead, with a likely range (P10–P90).
 
-The pipeline follows CRISP-DM in five phases:
-
-| Phase | Script | Question |
+| Model | Where | Test result (day-ahead nRMSE) |
 |---|---|---|
-| 0 – data | `fase0_data.py` | Read, check and clean the Kaggle data |
-| 1 – benchmark | `fase1_benchmark_kaggle.py` | How well does regression explain power from the plant's own sensor? (upper limit) |
-| 2 – forecasting | `fase2_forecast.py` | What can we predict with only past data (+15 min … day-ahead)? |
-| 3 – weather model | `fase3_weermodel.py` | How good is the forecast with ERA5 weather instead of the sensor? |
-| 4 – final model | `fase4_eindmodel.py` | Choose, calibrate the band, save the model |
-| extra | `leercurve.py`, `heatmaps.py`, `diagnose_era5.py` | Learning curve, figures for the report, error analysis |
+| **Final model** (pvlib × f + blending + band) | the app, `modellen/model_final_v2.joblib` | **14.3 %** on 40 UK homes (Jul 2024 – Mar 2025), real ECMWF forecasts |
+| Linear regression on irradiance on the panel (POA), run 2 | the report, `modellen/model_final_split70.joblib` | 14 % on Kaggle test days 25–34 (ERA5) |
+| New house: f = 1 → f from 3 neighbours | Task 10 | 17.5 % → **14.9 %** (own 4 weeks: 14.3 %) |
 
-## How we test
-- Split **in time, by whole days, never at random**. Everything estimated from data (capacity, scaling, band) comes
-  only from the training days.
-- The model is chosen **before** we look at the test days, with a fixed rule: lowest nRMSE on validation folds;
-  if the difference is below 0.5 percentage points, the simplest model wins.
-- Main metric: **nRMSE** (RMSE / capacity, daytime only). Also MAE, RMSE, R², daily energy error and skill score.
-- Always compared with simple baselines: *mean day* and *persistence*.
+## The data – what you can open directly on GitHub
 
-Two runs:
+| Dataset | In this repository? | How to get it |
+|---|---|---|
+| **Results** of every step (tables `.csv`, figures `.png`, `samenvatting.json` = summary) | ✅ `resultaten/` | open in the browser |
+| ERA5 weather for the two Kaggle plants | ✅ `data/era5_*.csv` | open in the browser |
+| Kaggle – 2 solar plants in India, 34 days (2020) | ❌ licence not confirmed | Kaggle account, see [`data/README.md`](../data/README.md) |
+| HKUST – 5 rooftop systems, Hong Kong 2021–2023 (CC0) | ❌ 296 MB | Dryad download, see `data/README.md` |
+| UK PV – 40 home systems, 2024–2025 (CC BY 4.0) | ❌ gated | Hugging Face account + token, see `data/README.md` |
+| **Combined dataset** (all three in one table, same columns) | ❌ built locally | `python build_combined_dataset.py`, or in the Docker image `solarhome-app-data` |
 
-| Run | Training / test | Final model | Results |
-|---|---|---|---|
-| Run 1 `split30` | day 1–10 / day 11–34 | Linear regression on ERA5 horizontal irradiance (GHI) | `resultaten/split30/` |
-| **Run 2 `split70`** (main) | **day 1–24 / day 25–34** | **Linear regression on ERA5 irradiance on the panel (POA)** | `resultaten/split70/` |
-| Learning curve | 10 / 17 / 24 / 27 days, same test days 28–34 | – | `resultaten/leercurve/` |
+## Repository map (some names are Dutch)
 
-Main result of run 2 (test days 25–34, frozen model): the final model has an nRMSE of about **14 %**, against
-**17 %** for the mean-day baseline. With the plant's own sensor (not available to a house) the error would be
-about 5 %: the **quality of the weather data** is the main limitation, not the model.
-All numbers, choices and limitations: see `README.md` and `BESLISSINGEN.md`.
-
-## Repository structure
-```
-├── fase0_data.py … fase4_eindmodel.py   pipeline (run in this order)
-├── leercurve.py, heatmaps.py, diagnose_era5.py
-├── solarcore/          shared functions: config, data preparation, physics (pvlib), models, evaluation, plots
-├── data/               ERA5 cache (Kaggle files: download yourself, see data/README.md)
-├── modellen/           saved models (.joblib)
-├── resultaten/         tables (.csv), figures (.png) and model_info.json per run
-├── README.md           full results per phase (Dutch)
-├── BESLISSINGEN.md     decision log with date, reason and alternative (Dutch)
-└── AGENTS.md           working rules for AI coding agents and team members (Dutch)
-```
-
-## Getting started
-1. Python 3.13 (we use Anaconda). Install the packages:
-   ```
-   pip install -r requirements.txt
-   ```
-2. Download the Kaggle data into `data/` (see `data/README.md`).
-3. Run the scripts in order: `fase0_data.py` → `fase1_benchmark_kaggle.py` → `fase2_forecast.py` →
-   `fase3_weermodel.py` → `leercurve.py` → `fase4_eindmodel.py` (then optionally `heatmaps.py`, `diagnose_era5.py`).
-   Every script also runs with F5 in Spyder (`# %%` cells).
-4. The run is set with the environment variable `SOLAR_RUN` (default `split70`). Settings are in `solarcore/config.py`.
+| Name | Meaning |
+|---|---|
+| `fase0_data.py` … `fase4_eindmodel.py` | phase 0–4 of the pipeline (CRISP-DM): data → benchmark → forecasting → weather model → final model |
+| `taak5a_hkust_*.py`, `taak5b_ukpv_*.py`, `taak6…9_*.py` | task 5–9: external validation (Hong Kong, UK), Faiman fit, teacher feedback, figures |
+| `task10_neighbours.py` | task 10: nearest-neighbour start for a new user |
+| `eindmodel_v2.py` | final model (test + save) |
+| `solarcore/` | shared code: config, physics (pvlib), weather, models, evaluation |
+| `app/` | Streamlit app (`gebruiker/` = the user's own data, stays local) |
+| `modellen/` | saved models · `resultaten/` = results · `BESLISSINGEN.md` = decision log · `AGENTS.md` = working rules |
+| `samenvatting.json` = summary · `stap` = step · `validatie` = validation · `vouw` = fold · `dagvooruit` = day-ahead | |
 
 ## Limitations
-- Only 34 days (May–June 2020, start of the monsoon) from two large plants, not from houses.
-- Plant locations are estimated (best match with ERA5), not known.
-- ERA5 is *past* weather, not a forecast: with a real weather forecast the error will be larger.
-- The factor from plant to house (kW per kWp) is an assumption that has not been checked with real home data.
+- The model was never tested on an **Indian home** system: Kaggle = large plants (34 days), HKUST = rooftops in
+  Hong Kong (climate proxy), UK PV = homes with real forecasts (forecast test).
+- The neighbour start was tested in the UK (3 nearest at 13–101 km); there are no real Indian users yet.
+- Weather quality (clouds) is the main source of error, not the model form.
 
 ## Data and software
-- Kaggle "Solar Power Generation Data" (Ani Kannal) – not included, see `data/README.md`.
-- Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), ERA5 from the Copernicus Climate Change Service.
-- [pvlib](https://pvlib-python.readthedocs.io/), scikit-learn, pandas, NumPy, matplotlib, statsmodels.
+Kaggle "Solar Power Generation Data" (Ani Kannal) · HKUST rooftop PV (Dryad, CC0) · Open Climate Fix UK PV
+(Sheffield Solar, CC BY 4.0) · weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), ERA5 from the
+Copernicus Climate Change Service · pvlib, scikit-learn, pandas, NumPy, Streamlit. Licence of the code: MIT.

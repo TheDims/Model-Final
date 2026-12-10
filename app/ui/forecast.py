@@ -41,7 +41,13 @@ def render():
     cal = meta["calib"]
     if cal["fallback"]:
         st.warning(t("model_fallback"))
-    st.caption(t("calib_on", n=cal["n_days"], f=f"{cal['f']:.2f}") if cal["n_days"] else t("calib_none"))
+    if cal["n_days"]:
+        st.caption(t("calib_on", n=cal["n_days"], f=f"{cal['f']:.2f}"))
+    elif cal.get("n_neighbours"):                       # TASK 10: start from the nearest users
+        st.caption(t("calib_neighbours", n=cal["n_neighbours"], km=f"{max(cal['neighbour_km']):.0f}",
+                     f=f"{cal['f']:.2f}"))
+    else:
+        st.caption(t("calib_none"))
 
     # 16 dagen
     with st.container(key="panel_fc16"):

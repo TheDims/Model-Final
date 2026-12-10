@@ -36,3 +36,16 @@ These folders are in `.gitignore` (`data/extern/`). Download them yourself; the 
   set as environment variable `NLR_API_KEY`.
 
 Every person uses their **own** accounts and keys.
+
+## Combined dataset (all three in one table)
+`python build_combined_dataset.py` (after the cleaning scripts) writes `data/combined/`:
+
+- `solar_combined.parquet` – one row per site and time step, 1.33 million rows:
+  `source` (kaggle_india / hkust_hongkong / ukpv_uk), `site_id`, `datetime_utc`, `datetime_local`, `step_min`
+  (15 or 30), `power_kw`, `power_per_kwp`, `irradiance_sensor_wm2` (Kaggle and HKUST only), `air_temp_c`,
+  `module_temp_c` (Kaggle only), `quality_ok` (no outage / fault period / known bad data).
+- `solar_combined_sites.csv` – one row per site (47): latitude, longitude, kWp, tilt, azimuth, period, licence.
+
+UK PV times mark the end of the half hour (energy of the 30 minutes before). Kaggle plant locations and sizes are
+estimates. `SOLAR_COMBINED_SOURCES=hkust,ukpv` leaves the Kaggle data out (for sharing). The Docker image
+`solarhome-app-data` contains this folder and the cleaned datasets (see the main README).

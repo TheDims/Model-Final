@@ -6,7 +6,7 @@ All choices with date and motivation: `BESLISSINGEN.md` (decision log, in Dutch)
 
 ## Install and run (deployment instructions)
 
-You need Python 3.12 or 3.13 and an internet connection (the app fetches the weather forecast from Open-Meteo).
+You need Python 3.12 or 3.13 (both tested) and an internet connection (the app fetches the weather forecast from Open-Meteo).
 
 ```
 git clone https://github.com/TheDims/Model-Final.git
@@ -20,13 +20,41 @@ Check that it works: `python app/test_usage.py` (seconds) and `python app/test_a
 
 - **SSL error on Windows** (`CERTIFICATE_VERIFY_FAILED ... certificate has expired`): Python does not trust the
   certificate it receives. Run `python -m pip install pip-system-certs` so that Python uses the Windows certificates.
-- **Model file:** the app loads `modellen/model_final_v2.joblib`, which is in the repository. The versions in
-  `requirements.txt` are the ones it was tested with; other scikit-learn versions may fail to load the file.
+- **Model file:** the app loads `modellen/model_final_v2.joblib`, which is in the repository. It was saved with
+  scikit-learn 1.7.2, the version in `requirements.txt`; other scikit-learn versions give a warning or may fail.
 - **Datasets:** the app needs no dataset. The research scripts use the Kaggle data (India), HKUST (Hong Kong) and
   UK PV (Open Climate Fix). They are not in the repository because of their licences and size (up to several GB).
   Where to download each one and which accounts you need: `data/README.md`.
 - **Your data** (profile and typed-in production) stays on your computer in `app/gebruiker/`, which git ignores.
 - Licence: MIT (`LICENSE`).
+
+### With Docker (no Python needed)
+
+```
+docker compose up                      # app on http://localhost:8501 (image "solarhome-app", no datasets)
+```
+The `Dockerfile` has two targets:
+
+| Image | Build | What is inside |
+|---|---|---|
+| `solarhome-app` | `docker build --target app -t solarhome-app .` | code, model files, results, app. No datasets. |
+| `solarhome-app-data` | first `python build_combined_dataset.py`, then `docker build --target app-data -t solarhome-app-data .` | the same + the cleaned Kaggle, HKUST and UK PV data + the combined dataset |
+
+Run a research script in the data image: `docker compose run --rm research python task10_neighbours.py`
+(results come back in `resultaten/`). The user's own data lives in the Docker volume `solarhome-user` (GDPR).
+**Licence:** the Kaggle data has no confirmed licence, so push `solarhome-app-data` only to a **private** registry,
+or build the combined set without Kaggle (`SOLAR_COMBINED_SOURCES=hkust,ukpv`) and leave the Kaggle files out.
+
+### Opening the data
+
+Everything the scripts produced (tables, figures, summaries) is in `resultaten/` and can be opened on GitHub.
+The three datasets are **not** in the repository (licence, size, gated access); `data/README.md` says where to get
+each one. `build_combined_dataset.py` puts the three cleaned datasets into one table with the same columns:
+`data/combined/solar_combined.parquet` (1.33 million rows, 47 sites, 18 MB) and `solar_combined_sites.csv`.
+
+**Dutch names:** file and folder names were chosen early in the project and are still Dutch (`fase` = phase,
+`taak` = task, `resultaten` = results, `modellen` = models, `stap` = step, `samenvatting` = summary, `validatie` =
+validation, `vouw` = fold, `dagvooruit` = day-ahead, `gebruiker` = user, `BESLISSINGEN.md` = decision log).
 
 The pipeline was run twice (see **"Run 2 – 70/30"** below):
 
@@ -63,7 +91,7 @@ The pipeline was run twice (see **"Run 2 – 70/30"** below):
 | `model_v2.py` | final model: calibration, blending, band (also for the app) |
 | `plots.py` | fixed chart style |
 
-**Running:** with the Anaconda Python (Python 3.13, see `requirements.txt`), F5 in Spyder or in VS Code.
+**Running:** with Python 3.12 or 3.13 and the packages from `requirements.txt` (we use Anaconda), F5 in Spyder or in VS Code.
 Data that is not in the repository (Kaggle, HKUST, UK PV) and the accounts you need: see `data/README.md`.
 By default the main run `split70` is used. For another run, first set in PowerShell `$env:SOLAR_RUN = "split30_check"`
 (the regression test; `split30` itself is an archive and cannot be run again). Which test days may already be
@@ -86,7 +114,9 @@ It loads `modellen/model_final_v2.joblib`; if that file is missing, it shows the
 - pvlib physics with the house's size (kWp), roof tilt and direction, on the Open-Meteo weather forecast
   (radiation shifted −30 min, as in the model);
 - × level factor *f* from **the user's own daily production** (entered on *My Usage*) over the 4 weeks before
-  this week, updated every week. Without data, *f* = 1 and the app says the forecast is not yet tuned;
+  this week, updated every week. Without data, *f* = the mean *f* of the **3 nearest users** (within 300 km, Task 10);
+  in the first 4 weeks own and neighbour *f* are blended (weight days/28). Without neighbours *f* = 1 and the app says
+  the forecast is not yet tuned;
 - blended with an average day (from the same 4 weeks), more for days further ahead;
 - from day 5 on (today = day 1) the day is marked as a **rough estimate** (skill ≈ 0 from there in the UK test);
 - band P10–P90: variant B from the UK test (79 % coverage there).
@@ -1028,3 +1058,39 @@ year of history (HKUST) and fail with a short one (UK), which does not fit a new
 day with exponential forgetting (stream learning) is the only change that is better on both datasets, also without any
 look-ahead (strict); it meets the adoption rule only on HKUST (ERA5, weather in hindsight). The first run's conclusion
 holds, with a slightly smaller gain on UK strict (−0.09 instead of −0.12 pp). Final choice: team.
+
+
+---
+
+# Task 10 – Nearest-neighbour start for a new user (`task10_neighbours.py` → `resultaten/task10_neighbours/`)
+
+Feedback on the final-presentation pitch (10 Dec 2026): a new user has no production data yet, so the final model
+starts with *f* = 1 (pvlib without correction). Can the new user start with the average of the **3 nearest users**?
+Decisions #76–#78. **Test in hindsight** on the UK test period (Jul 2024 – Mar 2025, 40 homes, ECMWF forecast made 24 h
+earlier): every house is made "new" in every test week (no own data; the other 39 houses do have data).
+
+| Start for a new house (day-ahead) | nRMSE % | 90 % interval | daily error % |
+|---|---|---|---|
+| A: *f* = 1 (current start) | 17.49 | 17.13 – 17.86 | 37.0 |
+| **B: mean *f* of the 3 nearest houses** | **14.88** | 14.53 – 15.22 | 26.8 |
+| 1 / 5 / 10 nearest, or 3 weighted by 1/distance | 15.13 / 14.88 / 14.87 / 14.87 | | |
+| C: median *f* of all other houses (control) | 14.92 | 14.57 – 15.25 | 27.1 |
+| D: own 4 weeks (calibrated house, reference) | 14.34 | 14.02 – 14.65 | 24.1 |
+
+**Facts**
+- B − A = **−2.61 pp** (90 % interval −2.80 … −2.42): the rule is met → adopted in the app. Better in every season
+  (summer 18.5 → 15.7, autumn 16.2 → 13.5, winter 14.8 → 12.3, spring 20.3 → 18.1) and for 35 of 40 houses.
+- The neighbour start closes ~80 % of the gap between a new house (17.5 %) and a calibrated one (14.3 %).
+- **Being close does not matter in this test:** B and C are the same (−0.03 pp, not significant). The 3 nearest
+  houses are 13–101 km away (median 46 km). The gain comes from using the *f* of other users at all: pvlib on the
+  ECMWF forecast is ~20 % too high for all UK houses (median *f* = 0.79), and *f* = 1 ignores that.
+- First weeks: blending own *f* with the neighbours (weight N/4) is a little better than own *f* alone:
+  −0.12 / −0.06 / −0.03 pp after 1 / 2 / 3 weeks (all significant).
+
+**In the app:** `appcore/forecast.calibration` uses the neighbour table `modellen/community_f.csv` (only the location
+rounded to ~1 km and the weekly *f* per user; no production). No real users exist yet, so the file is not in the
+repository and the app behaves as before; the format is in `modellen/community_f.example.csv` (example values).
+Test: `python app/test_neighbours.py` (7 checks, no internet).
+
+**Assumption:** in India the weather-model error differs more between regions (monsoon timing, dust), so we keep
+"nearest within 300 km" instead of "all users", although the UK test cannot show the difference.

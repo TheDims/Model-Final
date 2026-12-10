@@ -1,7 +1,8 @@
 # Versions tested on 2 Dec 2026 (Python 3.12, Windows): app/test_app.py 56 of 56 checks OK.
+# 10 Dec 2026: same set with scikit-learn 1.7.2 tested on Python 3.13 (Linux + Docker): app/test_usage.py, app/test_neighbours.py OK.
 pandas==3.1.1
 numpy==2.5.5
-scikit-learn==1.9.1
+scikit-learn==1.7.2   # same version the model files were saved with (no InconsistentVersionWarning)
 matplotlib==3.11.2
 joblib==1.6.0
 pvlib==0.16.1

@@ -1,0 +1,18 @@
+# docker compose up          -> app on http://localhost:8501
+# docker compose run --rm research python task10_neighbours.py   -> run a research script in the data image
+services:
+  app:
+    build: { context: ., target: app }
+    image: solarhome-app
+    ports: ["8501:8501"]
+    volumes:
+      - solarhome-user:/home/solar/gebruiker     # your profile and production stay in a local volume (GDPR)
+    restart: unless-stopped
+  research:
+    build: { context: ., target: app-data }
+    image: solarhome-app-data
+    profiles: ["research"]
+    volumes:
+      - ./resultaten:/srv/solarhome/resultaten   # results come back to your folder
+volumes:
+  solarhome-user:

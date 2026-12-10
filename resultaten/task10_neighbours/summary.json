@@ -1,0 +1,73 @@
+{
+  "question": "start a new user with the mean level factor f of the 3 nearest users",
+  "test": "IN HINDSIGHT, UK PV 40 houses, Jul 2024 - Mar 2025, ECMWF day-ahead, pvlib x f",
+  "distance_3_neighbours_km": {
+    "median": 45.83942959626918,
+    "min": 12.935170631462213,
+    "max": 101.08677396744248
+  },
+  "nRMSE_%": {
+    "A: f = 1 (current start)": 17.493,
+    "B: mean of 3 neighbours": 14.883,
+    "B1: 1 neighbour": 15.128,
+    "B5: mean of 5 neighbours": 14.883,
+    "B10: mean of 10 neighbours": 14.868,
+    "Bw: 3 neighbours, weight 1/distance": 14.872,
+    "C: median of all other houses": 14.917,
+    "D: own 4 weeks (v2, reference)": 14.341,
+    "own 1 wk": 14.741,
+    "own 1 wk + neighbours (1/4 : 3/4)": 14.619,
+    "own 2 wk": 14.537,
+    "own 2 wk + neighbours (2/4 : 2/4)": 14.478,
+    "own 3 wk": 14.383,
+    "own 3 wk + neighbours (3/4 : 1/4)": 14.355
+  },
+  "bootstrap_differences": {
+    "B: mean of 3 neighbours - A: f = 1 (current start)": {
+      "difference_pp": -2.61,
+      "low_pp": -2.803,
+      "high_pp": -2.423,
+      "significant": true
+    },
+    "C: median of all other houses - A: f = 1 (current start)": {
+      "difference_pp": -2.576,
+      "low_pp": -2.756,
+      "high_pp": -2.405,
+      "significant": true
+    },
+    "B: mean of 3 neighbours - C: median of all other houses": {
+      "difference_pp": -0.033,
+      "low_pp": -0.088,
+      "high_pp": 0.022,
+      "significant": false
+    },
+    "B: mean of 3 neighbours - D: own 4 weeks (v2, reference)": {
+      "difference_pp": 0.543,
+      "low_pp": 0.492,
+      "high_pp": 0.601,
+      "significant": true
+    },
+    "own 1 wk + neighbours (1/4 : 3/4) - own 1 wk": {
+      "difference_pp": -0.122,
+      "low_pp": -0.214,
+      "high_pp": -0.028,
+      "significant": true
+    },
+    "own 2 wk + neighbours (2/4 : 2/4) - own 2 wk": {
+      "difference_pp": -0.06,
+      "low_pp": -0.102,
+      "high_pp": -0.02,
+      "significant": true
+    },
+    "own 3 wk + neighbours (3/4 : 1/4) - own 3 wk": {
+      "difference_pp": -0.028,
+      "low_pp": -0.042,
+      "high_pp": -0.014,
+      "significant": true
+    }
+  },
+  "correlation_f_neighbours_own": 0.5143517258085089,
+  "houses_better_with_neighbours": 35,
+  "rule": "B becomes the start if the 90 % interval of B - A lies completely below 0",
+  "B_adopted": true
+}
