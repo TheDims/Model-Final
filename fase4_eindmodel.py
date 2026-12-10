@@ -9,7 +9,7 @@ Model Final - SolarHome Forecast (MADS4E, ISEP)
   2. Band P10-P90 per bewolkingsklasse (ERA5-helderheid KT), gekalibreerd OUT-OF-SAMPLE op walk-forward-
      voorspellingen (elke dag voorspeld door een model dat alleen eerdere dagen zag):
        - run met >= 11 trainingsdagen (run 2): kalibratie binnen de training (dag 11 .. laatste trainingsdag),
-         dekking gemeten op de testdagen met het bevroren model (BESLISSINGEN #17, AGENTS.md §6.3);
+         dekking gemeten op de testdagen met het bevroren model (DECISIONS #17, AGENTS.md §6.3);
        - run 1 (10 trainingsdagen): kalibratie op de eerste helft van de testdagen, check op de tweede helft.
   3. Eindmodel trainen op ALLE 34 dagen (beide plants, zonder dips).
   4. Naar een huis: kW = FRAC x kWp x factor x verliesfactor (factor uit de natuurkunde = AANNAME).
@@ -171,7 +171,7 @@ info = {
                                                                       "fit_intercept", True) else "") + ", nacht = 0",
     "formule_FRAC": {"intercept": intercept, **coefs},
     "keuze": {"regel": "laagste gemiddelde nRMSE op de validatievouwen binnen de trainingsdagen; < 0,5 pp -> "
-                       "eenvoudigste; complex alleen bij >= 1 pp en op alle vouwen beter (BESLISSINGEN #2/#17)",
+                       "eenvoudigste; complex alleen bij >= 1 pp en op alle vouwen beter (DECISIONS #2/#17)",
               "motivatie": f3["motivatie"], "na_de_test": na_test},
     "data": {"trainingsdagen": f"1-{N_SETUP}", "test_dagen": f"{TEST[0]}-{TEST[-1]}",
              "eindmodel_getraind_op": f"1-{N_DAYS}", "periode": "15 mei - 17 juni 2020",

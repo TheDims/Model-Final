@@ -1,6 +1,6 @@
 @echo off
-REM SolarHome Forecast starten zonder VS Code: dubbelklik op dit bestand.
-REM De app opent vanzelf in je browser (http://localhost:8501). Sluit dit venster om te stoppen.
+REM Start SolarHome Forecast without VS Code: double-click this file.
+REM The app opens in your browser (http://localhost:8501). Close this window to stop it.
 title SolarHome Forecast
 cd /d "%~dp0"
 set PY=%USERPROFILE%\anaconda3\python.exe

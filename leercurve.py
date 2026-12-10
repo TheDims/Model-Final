@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-LEERCURVE  -  helpt meer trainingsdata? (AGENTS.md §6.0, BESLISSINGEN #16)
+LEERCURVE  -  helpt meer trainingsdata? (AGENTS.md §6.0, DECISIONS #16)
 =========================================================================
 Model Final - SolarHome Forecast (MADS4E, ISEP)
 
@@ -10,7 +10,7 @@ Model Final - SolarHome Forecast (MADS4E, ISEP)
   - Per trainingsgrootte: nRMSE (+ 90 %-interval, bootstrap over de 7 testdagen), dagfout, bias, en a/b van e6.
   - Gepaarde bootstrap: is 27 dagen aantoonbaar beter dan 24 (en 24 dan 10), per model, op dezelfde dagen?
 Capaciteit en heldere-hemelschaal komen per trainingsgrootte alleen uit die trainingsdagen. De ERA5-tijdafspraak
-(+15 min) en de dip-vlag komen uit run 2 (dag 1-24); run 1 (dag 1-10) gaf precies dezelfde (BESLISSINGEN #12, #20).
+(+15 min) en de dip-vlag komen uit run 2 (dag 1-24); run 1 (dag 1-10) gaf precies dezelfde (DECISIONS #12, #20).
 
 Uitvoer: resultaten/leercurve/. Runnen: F5 in Spyder of in VS Code (Anaconda-Python). Eerst fase 0-3 van split70.
 """

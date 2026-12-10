@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Archief-weersvoorspellingen van Open-Meteo (CC BY 4.0) ophalen en cachen (TAAK 5b, BESLISSINGEN #37)
+Archief-weersvoorspellingen van Open-Meteo (CC BY 4.0) ophalen en cachen (TAAK 5b, DECISIONS #37)
 ====================================================================================================
   previous_runs(lat, lon, ...)   Previous Runs API: per uur de waarde zoals 0, 1, 2 dagen eerder voorspeld
   single_run(lats, lons, run)    Single Runs API: één modelrun (bv. ECMWF IFS 00 UTC), 15 dagen vooruit, meerdere locaties

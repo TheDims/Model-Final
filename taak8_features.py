@@ -103,7 +103,7 @@ def between(d, a, b):
 
 # %% 2. Kalibratie (3), pvlib (1), target, verleden (mu, sigma)
 def add_calibration(d):
-    """f, c, K per huis en week uit de 4 weken ervoor (zelfde code als eindmodel v2 in de app)."""
+    """f, c, K per huis en week uit de 4 weken ervoor (zelfde code als eindmodel in de app)."""
     d["WEEK"] = (d.DAY - 1) // 7
     st = rolling_stats(d[["PLANT", "WEEK", "P_KW", "PV_KW", "CS_GHI", "COSZ"]])
     st = st.rename(columns={"f": "CAL_F", "c": "CAL_C", "K": "CAL_K"})[["PLANT", "WEEK", "CAL_F", "CAL_C", "CAL_K"]]

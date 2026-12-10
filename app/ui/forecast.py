@@ -37,11 +37,17 @@ def render():
         html(f'<div class="card"><div class="label">{lab}</div><div class="mid">{val}</div>'
              f'<div class="small">{sm}</div></div>', col)
 
-    # eindmodel v2: hoe goed is de voorspelling al afgestemd op dit huis?
+    # eindmodel: hoe goed is de voorspelling al afgestemd op dit huis?
     cal = meta["calib"]
     if cal["fallback"]:
         st.warning(t("model_fallback"))
-    st.caption(t("calib_on", n=cal["n_days"], f=f"{cal['f']:.2f}") if cal["n_days"] else t("calib_none"))
+    if cal["n_days"]:
+        st.caption(t("calib_on", n=cal["n_days"], f=f"{cal['f']:.2f}"))
+    elif cal.get("n_neighbours"):                       # TASK 10: start from the nearest users
+        st.caption(t("calib_neighbours", n=cal["n_neighbours"], km=f"{max(cal['neighbour_km']):.0f}",
+                     f=f"{cal['f']:.2f}"))
+    else:
+        st.caption(t("calib_none"))
 
     # 16 dagen
     with st.container(key="panel_fc16"):
@@ -82,7 +88,7 @@ def render():
             html(f'<div class="card"><div class="label">{name}</div><div style="font-size:21px;font-weight:700">'
                  f'{val}</div><div class="small">{txt}</div></div>', col)
 
-    # hoe nauwkeurig: scores van eindmodel v2 (UK-test, resultaten/taak5/ukpv/eindmodel_v2/model_info_v2.json)
+    # hoe nauwkeurig: scores van eindmodel (UK-test, resultaten/taak5/ukpv/eindmodel_v2/model_info_v2.json)
     info = model_info()
     da = info.get("dagvooruit", {})
     pick = lambda prefix: next((v for k, v in da.items() if k.startswith(prefix)), {})   # noqa: E731

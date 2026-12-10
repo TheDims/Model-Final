@@ -160,6 +160,6 @@
   "aannames": [
     "pvlib-parameters (PARAMS) en DC/AC 1,1 zijn aannames",
     "menggewichten uit de UK-trainingsperiode",
-    "HKUST: doorlopend kalibreren 18,1 % (BESLISSINGEN #43)"
+    "HKUST: doorlopend kalibreren 18,1 % (DECISIONS #43)"
   ]
 }

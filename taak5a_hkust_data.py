@@ -5,9 +5,9 @@ TAAK 5a - stap 2  -  HKUST: opschonen naar 15 minuten + check van wind en temper
 Model Final - SolarHome Forecast (MADS4E, ISEP)
 
 Wat dit script doet (nog GEEN model):
-  1. de 5 gekozen stations (BESLISSINGEN #25): 5-min AC-vermogen -> 15 min (zelfde rooster als Kaggle);
+  1. de 5 gekozen stations (DECISIONS #25): 5-min AC-vermogen -> 15 min (zelfde rooster als Kaggle);
   2. weerstation 1 min -> 15 min (GHI, temperatuur, wind, vochtigheid);
-  3. vlaggen: DAG (cos zenit > 0,02), SENSOR_OK (BESLISSINGEN #26), STORING (bekende maanden), UITVAL;
+  3. vlaggen: DAG (cos zenit > 0,02), SENSOR_OK (DECISIONS #26), STORING (bekende maanden), UITVAL;
   4. wind en temperatuur van het weerstation vergelijken met ERA5 (nodig voor de Faiman-fit, TAAK 6);
   5. opslaan: data/extern/hkust/clean/hkust_15min.csv + resultaten/taak5/hkust/stap2_data/.
 Runnen: F5 in Spyder of in VS Code (Anaconda-Python). Duurt een paar minuten.

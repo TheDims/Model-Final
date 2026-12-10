@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Eindmodel v2 - "nieuw huis": werkt zonder trainingsperiode en kalibreert zichzelf (BESLISSINGEN #53, #54)
+Eindmodel - "nieuw huis": werkt zonder trainingsperiode en kalibreert zichzelf (DECISIONS #53, #54)
 ========================================================================================================
 Bundelt de winsten uit TAAK 5:
   1. start: pvlib met kWp, dakhoek en richting (zero-shot);

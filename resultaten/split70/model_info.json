@@ -10,7 +10,7 @@
     "POA": 0.0009414462739662739
   },
   "keuze": {
-    "regel": "laagste gemiddelde nRMSE op de validatievouwen binnen de trainingsdagen; < 0,5 pp -> eenvoudigste; complex alleen bij >= 1 pp en op alle vouwen beter (BESLISSINGEN #2/#17)",
+    "regel": "laagste gemiddelde nRMSE op de validatievouwen binnen de trainingsdagen; < 0,5 pp -> eenvoudigste; complex alleen bij >= 1 pp en op alle vouwen beter (DECISIONS #2/#17)",
     "motivatie": "laagste nRMSE: 'e5: EFF_T, KT_POA, CS_POA, COSZ (LR met intercept)' (15.53 %); het beste model is geen complex model. Binnen 0.5 pp: ['LR GHI (ERA5)', 'LR POA (straling op het paneel)', 'LR EFF_T (POA + reflectie, spectrum, stof, temp.)', 'e5: EFF_T, KT_POA, CS_POA, COSZ (LR met intercept)', 'e6: EFF_T x (a + b KT_POA), zonder intercept', 'Ridge e6 (zonder intercept)'] -> eenvoudigste: 'LR POA (straling op het paneel)' (15.56 %)",
     "na_de_test": "Op de testdagen was 'e5: EFF_T, KT_POA, CS_POA, COSZ (LR met intercept)' het beste ERA5-model (12.16 % nRMSE; gekozen model 14.31 %). De test verandert de keuze niet (AGENTS.md §6.2)."
   },

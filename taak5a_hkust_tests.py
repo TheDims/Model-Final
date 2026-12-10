@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-TAAK 5a - stap 3  -  HKUST: dezelfde tests als Kaggle op een ander klimaat (BESLISSINGEN #28)
+TAAK 5a - stap 3  -  HKUST: dezelfde tests als Kaggle op een ander klimaat (DECISIONS #28)
 ==============================================================================================
 Model Final - SolarHome Forecast (MADS4E, ISEP)
 
@@ -78,7 +78,7 @@ print(shift.round(3).to_string())
 print(f"-> gekozen: {RAD_SHIFT:+d} min")
 shift.round(4).to_csv(OUT / "tijdverschuiving_era5.csv")
 
-# Natuurkunde: alle 5 stations zijn plat (tilt 0°, BESLISSINGEN #25) -> één weertabel voor alle stations
+# Natuurkunde: alle 5 stations zijn plat (tilt 0°, DECISIONS #25) -> één weertabel voor alle stations
 data = add_era5(clean, h, elev, RAD_SHIFT)
 print(f"Bruikbare kwartieren overdag: {int(data.OK.sum())} (2021: {int(data.OK[data.DATE_TIME.dt.year == 2021].sum())}, "
       f"2022: {int(data.OK[data.DATE_TIME.dt.year == 2022].sum())}, 2023: {int(data.OK[data.DATE_TIME.dt.year == 2023].sum())})")
@@ -133,7 +133,7 @@ def add_skill(tab):
 
 COLS = ["nRMSE_%", "nMAE_%", "RMSE_kW", "MAE_kW", "R2", "dagfout_%", "skill_pers", "skill_gemdag"]
 
-# %% 1. Bovengrens met de eigen weersensor: train 2021, test 2022 (BESLISSINGEN #26)
+# %% 1. Bovengrens met de eigen weersensor: train 2021, test 2022 (DECISIONS #26)
 tr1, te1 = between(data, "2021-01-01", "2021-12-31") & data.SENSOR_OK, between(data, "2022-01-01", "2022-12-31")
 ref_era5 = {n: LADDER_FASE3[n] for n in ("LR GHI (ERA5)", "LR POA (straling op het paneel)")}
 te_s, pr_s, *_ = run(tr1, te1, ladder=ref_era5, extra=SENSOR_MODELS, require=["GHI_SENSOR", "T_AIR"])

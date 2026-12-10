@@ -2,7 +2,7 @@
 
 Status on 24 Nov 2026, for the teammate who continues the UI (step 6 of SCRUM-104).
 
-The app already runs on **final model v2** (PR #4, branch `app-v2`). This document lists what works, how the code
+The app already runs on **final model** (PR #4, branch `app-v2`). This document lists what works, how the code
 is organised, and what should be improved in the UI. The model and the forecast numbers are done: **step 6 is only
 about how things look and read**, not about the calculations.
 
@@ -11,7 +11,7 @@ about how things look and read**, not about the calculations.
 ```
 pip install -r requirements.txt
 python -m streamlit run app/app.py     # opens http://localhost:8501 (or double-click start_app.bat)
-python app/test_app.py                 # 47 checks, all pages, 4 personas, 6 languages – must stay 47/47
+python app/test_app.py                 # 62 checks, all pages, 4 personas, 6 languages – must stay 62/62
 ```
 
 - Needs internet for the live weather forecast (Open-Meteo).
@@ -85,7 +85,7 @@ Not checked: whether the "›" arrows in Quick Tips do something; the lower part
 ## 5. Rules for step 6
 
 - Do not change the model, `appcore/forecast.py` or other calculations. If a number looks wrong, ask Dimme first.
-- One change at a time; after each change run `python app/test_app.py` (47/47) and take a before/after screenshot.
+- One change at a time; after each change run `python app/test_app.py` (62/62) and take a before/after screenshot.
 - New visible text: add it to `app/appcore/i18n.py` in all languages.
 - Own branch per task, pull request to `main`, someone else reviews and merges.
 - Keep the existing look (colours and fonts in `ui/style.py`) unless the team agrees otherwise.

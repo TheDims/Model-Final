@@ -52,7 +52,7 @@ d = pd.read_csv(CLEAN_FILE, parse_dates=["DATE_TIME"])
 d = add_physical(add_clearsky(add_solar(add_time(d))))
 # eerlijk vergelijken: alle modellen op precies dezelfde kwartieren (overdag, target en sensor bekend)
 d["OK"] = (d.COSZ > MIN_COSZ) & d.AC_KW.notna() & d[ALL_SENSOR + ["IRR_T"]].notna().all(axis=1)
-MET_DIPS = False           # True = de 29 plant-brede dips laten staan (versie van 28 okt vóór BESLISSINGEN #10)
+MET_DIPS = False           # True = de 29 plant-brede dips laten staan (versie van 28 okt vóór DECISIONS #10)
 if not MET_DIPS:
     d["OK"] &= ~d.DIP
 sp = day_split(d.DATE_TIME)
@@ -102,7 +102,7 @@ print(val_tab.round(3).to_string())
 val.to_csv(OUT / "validatie_per_vouw.csv", index=False)
 val_tab.round(4).to_csv(OUT / "validatie.csv")
 
-# %% 3. Keuzeregel (vooraf vast, BESLISSINGEN #2)
+# %% 3. Keuzeregel (vooraf vast, DECISIONS #2)
 cand = val_tab.loc[list(LADDER_FASE1)].copy()
 cand["eenvoud"] = [LADDER_FASE1[n][2] for n in cand.index]
 best = cand["nRMSE_%"].idxmin()

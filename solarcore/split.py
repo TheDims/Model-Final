@@ -3,7 +3,7 @@
 Split op tijd, in hele dagen, nooit willekeurig (AGENTS.md §6)
 ==============================================================
   day_split(dates)      trainingsdagen (eerste TRAIN_FRACTION) en testdagen, uit de echte datums
-  val_folds(df, n)      validatievouwen binnen de trainingsdagen, afgeleid uit n_train (BESLISSINGEN #17)
+  val_folds(df, n)      validatievouwen binnen de trainingsdagen, afgeleid uit n_train (DECISIONS #17)
   add_day_index(df)     kolom DAY = dagnummer 1..34
 """
 import pandas as pd

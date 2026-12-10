@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Eindmodel v2  -  "nieuw huis" (pvlib + doorlopend kalibreren + mengen + band), test en opslaan (BESLISSINGEN #53)
+Eindmodel  -  "nieuw huis" (pvlib + doorlopend kalibreren + mengen + band), test en opslaan (DECISIONS #53)
 ================================================================================================================
 Model Final - SolarHome Forecast (MADS4E, ISEP)
 
@@ -8,7 +8,7 @@ Test op de UK-data (echte ECMWF-voorspellingen), naast LR POA uit stap 3 (die WE
   1. weekelijkse kalibratie per huis (f, heldere-hemelschaal c, gemiddelde helderheid K) uit de laatste 4 weken;
   2. dag-vooruit (voorspelling van 24 uur eerder) en horizon dag 1-15 (Single Runs);
   3. menggewichten per dag vooruit, geschat op de trainingsperiode (t/m 30 jun 2024);
-  4. band variant B (#54), elke week op de laatste 4 weken van de eigen v2-voorspellingen;
+  4. band variant B (#54), elke week op de laatste 4 weken van de eigen eindmodel-voorspellingen;
   5. opslaan: modellen/model_final_v2.joblib (sleutels zoals model_v5.joblib + v2-onderdelen) en model_info_v2.json.
 Runnen: F5 in Spyder of VS Code (Anaconda). Eerst de UK-scripts (cache).
 """
@@ -56,7 +56,7 @@ data["FRAC"] = data.P_KW / data.PLANT.map(cap)
 data["PV_KW"] = data.PHYS_F1 * data.KWP                                           # pvlib met de voorspelling van gisteren
 data["WEEK"] = data.DATE_TIME.dt.to_period("W-SUN")
 # dag-vooruit: de voorspelling is 24 uur eerder gemaakt, dus kalibreren met de week van (doel - 1 dag);
-# anders gebruikt een maandag de metingen van zondag na het voorspelmoment (BESLISSINGEN #73)
+# anders gebruikt een maandag de metingen van zondag na het voorspelmoment (DECISIONS #73)
 data["WEEK_DA"] = (data.DATE_TIME - pd.Timedelta(days=1)).dt.to_period("W-SUN")
 hist = data[data.OK][["PLANT", "WEEK", "P_KW", "PV_KW", "CS_GHI", "COSZ"]]
 stats = v2.rolling_stats(hist)
@@ -87,7 +87,7 @@ print("\n=== Dag-vooruit, test jul 2024 - mrt 2025 (40 huizen) ===")
 print(da[["nRMSE_%", "nMAE_%", "R2", "dagfout_%"]].round(3).to_string())
 print(boot_d.round(2).to_string())
 
-# %% 3. Band variant B op de eigen v2-voorspellingen (fractie van kWp), elke week op de laatste 4 weken
+# %% 3. Band variant B op de eigen eindmodel-voorspellingen (fractie van kWp), elke week op de laatste 4 weken
 d["P_KWP"], d["V2_KWP"] = d.P_KW / d.KWP, d.V2 / d.KWP
 d = d[np.isfinite(d.V2_KWP)]                                                      # zelfde rijen als de test
 bands, parts = {}, []
@@ -152,7 +152,7 @@ info = {"model": bundle["versie"], "getest_op": "UK PV, 40 huizen, jul 2024 - mr
         "dagvooruit": da.round(4).to_dict("index"), "bootstrap_v2_vs_LR": boot_d.round(4).to_dict("index"),
         "band_dekking_%": cov, "band_per_seizoen_%": cov_season, "horizon": horizon.round(4).to_dict("index"),
         "aannames": ["pvlib-parameters (PARAMS) en DC/AC 1,1 zijn aannames", "menggewichten uit de UK-trainingsperiode",
-                     "HKUST: doorlopend kalibreren 18,1 % (BESLISSINGEN #43)"]}
+                     "HKUST: doorlopend kalibreren 18,1 % (DECISIONS #43)"]}
 (OUT / "model_info_v2.json").write_text(json.dumps(info, indent=2, ensure_ascii=False, default=float), encoding="utf-8")
 da.round(4).to_csv(OUT / "dagvooruit.csv"); horizon.round(4).to_csv(OUT / "horizon.csv")
 print("opgeslagen:", MODELS / "model_final_v2.joblib")
@@ -162,7 +162,7 @@ fig, ax = plt.subplots(figsize=(8, 4))
 for col, c, ls in (("v2 (gemengd)", BLUE, "-"), ("LR POA gemengd (stap 4)", ORANGE, "--"),
                    ("LR POA (zonder mengen)", GREY, ":"), ("gemiddelde dag (trainingsperiode)", INK2, "-")):
     ax.plot(horizon.index, horizon[col], color=c, ls=ls, marker="o", ms=3, lw=1.8, label=col)
-ax.set(title="Eindmodel v2 tegen LR POA: nRMSE per dag vooruit (UK, test)", xlabel="dag vooruit",
+ax.set(title="Eindmodel tegen LR POA: nRMSE per dag vooruit (UK, test)", xlabel="dag vooruit",
        ylabel="nRMSE (%)", xticks=horizon.index)
 ax.legend(fontsize=8)
 save(fig, OUT / "01_v2_horizon.png")

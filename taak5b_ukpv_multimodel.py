@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-TAAK 5b - stap 5  -  UK PV: meerdere weermodellen voor morgen (ECMWF, ICON, GFS)  (BESLISSINGEN #52)
+TAAK 5b - stap 5  -  UK PV: meerdere weermodellen voor morgen (ECMWF, ICON, GFS)  (DECISIONS #52)
 ====================================================================================================
 Model Final - SolarHome Forecast (MADS4E, ISEP)
 
@@ -111,7 +111,7 @@ print("\nBootstrap t.o.v. ECMWF (90 %):"); print(boot_d.round(2).to_string())
 val.to_csv(OUT / "validatie_per_vouw.csv", index=False); tab.round(4).to_csv(OUT / "validatie.csv")
 test.round(4).to_csv(OUT / "test.csv"); boot_d.round(4).to_csv(OUT / "bootstrap_verschillen.csv")
 (OUT / "samenvatting.json").write_text(json.dumps({
-    "taak": "5b stap 5 - meerdere weermodellen (BESLISSINGEN #52)", "keuze": CHOICE, "motivatie": WHY,
+    "taak": "5b stap 5 - meerdere weermodellen (DECISIONS #52)", "keuze": CHOICE, "motivatie": WHY,
     "validatie": tab.round(4).to_dict("index"), "test": test.round(4).to_dict("index")},
     indent=2, ensure_ascii=False, default=float), encoding="utf-8")
 

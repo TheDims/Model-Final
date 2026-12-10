@@ -10,9 +10,9 @@
     "GHI_W_m2": 0.0009023182861472949
   },
   "keuze": {
-    "regel": "laagste gemiddelde nRMSE op de validatievouwen binnen dag 1-10; < 0,5 pp -> eenvoudigste; complex alleen bij >= 1 pp en op beide vouwen beter (BESLISSINGEN #2)",
+    "regel": "laagste gemiddelde nRMSE op de validatievouwen binnen dag 1-10; < 0,5 pp -> eenvoudigste; complex alleen bij >= 1 pp en op beide vouwen beter (DECISIONS #2)",
     "motivatie": "laagste nRMSE: 'LR GHI (ERA5)' (11.24 %); het beste model is geen complex model. Binnen 0.5 pp: ['LR GHI (ERA5)', 'LR POA (straling op het paneel)'] -> eenvoudigste: 'LR GHI (ERA5)' (11.24 %)",
-    "na_de_test": "Op de testdagen was e6 beter (14,1 tegen 15,0 % nRMSE). Volgens het protocol verandert de test de keuze niet; Dimme koos optie 1 (regel volgen). BESLISSINGEN #14.",
+    "na_de_test": "Op de testdagen was e6 beter (14,1 tegen 15,0 % nRMSE). Volgens het protocol verandert de test de keuze niet; Dimme koos optie 1 (regel volgen). DECISIONS #14.",
     "alternatief": {
       "model": "e6: EFF_T x (a + b KT_POA), zonder intercept",
       "waarom": "beter op de test, in walk-forward en bij weerfouten; heeft meer trainingsdagen nodig (onstabiel met 6-8 dagen)"

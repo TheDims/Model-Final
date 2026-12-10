@@ -3,7 +3,7 @@
 import os
 from pathlib import Path
 
-# ---------- run (AGENTS.md §6.0, BESLISSINGEN #16) ----------
+# ---------- run (AGENTS.md §6.0, DECISIONS #16) ----------
 # Welke run draait? Standaard de hoofdrun 'split70'. Voor een andere run (bv. de regressietest) zet je vóór het
 # starten de omgevingsvariabele SOLAR_RUN, bv. in PowerShell: $env:SOLAR_RUN = "split30_check".
 RUNS = {"split30": 0.30,                 # run 1: eerste 30 % kiezen, laatste 70 % testen (archief)
@@ -49,13 +49,13 @@ DC_FIX_PLANT1 = 10.0                     # Plant 1 meldt DC_POWER ~10x te hoog
 MIN_INVERTERS = 8                        # < 8 actieve omvormers in een kwartier -> AC_KW = NaN
 OUTAGE_MEDIAN_FRAC = 0.05                # uitval: AC <= 0 terwijl de mediaan > 5 % van het plant-maximum is
 MAX_GAP_QUARTERS = 4                     # sensorgaten tot 1 uur interpoleren, langer -> NaN
-# plant-brede dip (BESLISSINGEN #10): sensor ziet zon, maar de hele plant levert veel te weinig
+# plant-brede dip (DECISIONS #10): sensor ziet zon, maar de hele plant levert veel te weinig
 DIP_MIN_IRR = 0.2                        # kW/m²
 DIP_MAX_RATIO = 0.3                      # opwek < 30 % van wat de straling verwacht (verhouding uit de trainingsdagen)
 SENSOR_COLS = ["IRRADIATION", "MODULE_TEMPERATURE", "AMBIENT_TEMPERATURE"]
 
 # ---------- split (op tijd, hele dagen) ----------
-# n_train = round(TRAIN_FRACTION x aantal dagen); validatievouwen afgeleid in split.val_folds (BESLISSINGEN #17)
+# n_train = round(TRAIN_FRACTION x aantal dagen); validatievouwen afgeleid in split.val_folds (DECISIONS #17)
 VAL_SHARE = 0.40                         # validatie = laatste 40 % van de trainingsdagen
 VAL_FOLDS_SMALL, VAL_FOLDS_LARGE, LARGE_FROM = 2, 3, 15   # 2 vouwen bij < 15 trainingsdagen, anders 3
 BAND_CAL_START = 11                      # band: walk-forward-kalibratie vanaf dag 11 (binnen de training, §6.3)
@@ -68,7 +68,7 @@ MIN_COSZ = 0.02                          # 'overdag' = cos(zenit) > 0,02 (evalua
 HOUSE_KWP = 5.0                          # voorbeeldhuis voor fouten in kW en kWh
 GAMMA_PDC = -0.004                       # temperatuurcoëfficiënt (1/°C) - AANNAME tot getest
 
-# ---------- keuzeregel (BESLISSINGEN #2) ----------
+# ---------- keuzeregel (DECISIONS #2) ----------
 TIE_PP = 0.5                             # verschil < 0,5 pp nRMSE -> eenvoudigste model
 COMPLEX_PP = 1.0                         # complex model alleen als >= 1 pp beter en op alle vouwen beter
 N_BOOTSTRAP = 1000                       # bootstrap over testdagen (90 %-interval)
@@ -95,15 +95,15 @@ HKUST_OUTAGE_FRAC = 0.01                 # uitval: P < 1 % van kWp terwijl GHI >
 HKUST_MIN_COVERAGE = 0.95                # min. deel van de daguren met data, per jaar
 HKUST_MIN_SHADE_INDEX = 0.80             # PR in de slechtste uur-klasse / PR rond de middag
 HKUST_MIN_R = 0.90                       # correlatie opwek <-> GHI weerstation (5 min, overdag)
-# gekozen stations (BESLISSINGEN #25) en bekende storingsmaanden (PR t.o.v. ERA5 < 85 % van de mediaan)
+# gekozen stations (DECISIONS #25) en bekende storingsmaanden (PR t.o.v. ERA5 < 85 % van de mediaan)
 HKUST_STATIONS = ("SQ_Apartment37_48", "LSK_South", "SQ1", "SQ4", "SQ567")
 HKUST_FAULT_MONTHS = {"SQ1": ("2021-05", "2023-05")}
-# stralingssensor alleen betrouwbaar in deze periode (BESLISSINGEN #26)
+# stralingssensor alleen betrouwbaar in deze periode (DECISIONS #26)
 HKUST_SENSOR_OK = ("2021-05-01", "2023-02-14 23:59")
 HKUST_CLEAN = DATA / "extern" / "hkust" / "clean"
 HKUST_MIN_SUB = (3, 10)                  # min. aantal 5-min PV-waarden / 1-min weerwaarden per kwartier
 HKUST_WET_MONTHS = (5, 6, 7, 8, 9)       # moesson (nat) mei-sep; droog = okt-apr
-# testjaar 2023 pas tonen na de keuze op 2022 en akkoord Dimme (BESLISSINGEN #28, AGENTS.md §6.2)
+# testjaar 2023 pas tonen na de keuze op 2022 en akkoord Dimme (DECISIONS #28, AGENTS.md §6.2)
 HKUST_TEST_VRIJGEGEVEN = True           # akkoord Dimme 2026-11-11 (na keuze #29)
 
 # ---------- TAAK 5b: dag-vooruit en horizon, Open Climate Fix UK PV (2024-2025) ----------
@@ -120,16 +120,16 @@ UKPV_TILT = (10.0, 60.0)
 UKPV_ORIENT = (90.0, 270.0)                               # oost .. zuid .. west (graden, 180 = zuid)
 UKPV_MIN_ROWS = 0.98                                      # per maand >= 98 % van de halve uren aanwezig
 UKPV_MAX_BAD_DAYS = 0.01                                  # < 1 % dagen met nachtopwek of nul-opwek bij zon
-UKPV_YIELD = (550.0, 1150.0)                              # plausibele jaaropbrengst (kWh per kWp), BESLISSINGEN #35
+UKPV_YIELD = (550.0, 1150.0)                              # plausibele jaaropbrengst (kWh per kWp), DECISIONS #35
 UKPV_PMAX = (0.6, 1.2)                                    # plausibel maximum vermogen / kWp (klopt kWp?)
 UKPV_POOL = 150                                          # kandidaten die we echt ophalen voor de kwaliteitscheck
 UKPV_LAT_BANDS = (49.5, 51.0, 52.0, 53.0, 54.5, 61.0)    # 5 breedtebanden (zuid -> noord) voor de spreiding
-# weer (BESLISSINGEN #37): cache per locatie / per run
+# weer (DECISIONS #37): cache per locatie / per run
 UKPV_WEATHER = DATA / "extern" / "uk_pv" / "weer"
 UKPV_DA_MODEL = "ecmwf_ifs025"                            # Previous Runs: dag-vooruit vanaf 6 mrt 2024
 UKPV_HZ_MODEL = "ecmwf_ifs"                               # Single Runs: horizon, vanaf 14 mrt 2024
 UKPV_HZ_RUNS = ("2024-03-14", "2025-03-31", "4D")         # run 00 UTC elke 4e dag
-# tests (BESLISSINGEN #36, #38)
+# tests (DECISIONS #36, #38)
 UKPV_FC_START = "2024-03-06"                              # eerste dag met dag-vooruit-voorspelling
 UKPV_TRAIN_END = "2024-06-30"
 UKPV_FOLDS = (("2024-03-06", "2024-04-30", "2024-05-01", "2024-05-31"),
@@ -138,7 +138,7 @@ UKPV_SEASONS = {7: "zomer", 8: "zomer", 9: "zomer", 10: "herfst", 11: "herfst", 
                 2: "winter", 3: "voorjaar"}
 UKPV_TEST_VRIJGEGEVEN = True                              # akkoord Dimme 2026-11-13 (na keuze #39)
 
-# ---------- TAAK 8: feedback pitch week 9 (BESLISSINGEN #67-#70, #75) ----------
+# ---------- TAAK 8: feedback pitch week 9 (DECISIONS #67-#70, #75) ----------
 TAAK8_RULE_PP = 0.3                                       # overnemen: >= 0,3 pp beter dan v2 en interval < 0
 # Wanneer is de opbrengst van een dag bekend? lag = dagen tussen de laatste bekende dag en de doeldag.
 # avond: voorspelling om 21:00 (na zonsondergang), vandaag is al bekend -> lag 1 (de app, AGENTS §13.3)
@@ -146,7 +146,7 @@ TAAK8_RULE_PP = 0.3                                       # overnemen: >= 0,3 pp
 TAAK8_SCENARIOS = {"avond": 1, "strikt": 2}
 
 # ---------- app (Streamlit, app/) ----------
-# Officieel eindmodel voor de app (BESLISSINGEN #60): eindmodel v2. Ontbreekt het bestand, dan rekent de app met
+# Officieel eindmodel voor de app (DECISIONS #60): eindmodel. Ontbreekt het bestand, dan rekent de app met
 # de standaardwaarden (pvlib zonder menggewichten) en toont een melding.
 APP_MODEL_FILE = MODELS / "model_final_v2.joblib"
 APP_MODEL_INFO = UKPV_RESULTS / "eindmodel_v2" / "model_info_v2.json"

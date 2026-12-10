@@ -1,0 +1,28 @@
+# The Dockerfile copies files explicitly (app: code + model, app-data: + datasets).
+# This list only keeps big or private things out of the build context.
+.git
+.github
+**/__pycache__
+*.py[cod]
+.vscode
+.idea
+.spyproject
+.env
+AGENTS.md
+CLAUDE.md
+PROMPT_*.md
+# user data stays on the computer (GDPR); mounted as a volume instead
+app/gebruiker/*
+!app/gebruiker/mijn_panelen.example.json
+# datasets: raw downloads and intermediate caches are never needed in an image
+data/clean/split30*
+data/extern/hkust/raw
+data/extern/hkust/satelliet*
+data/extern/hkust/clean/taak8*
+data/extern/uk_pv/raw
+data/extern/uk_pv/weer/dagvooruit
+data/extern/uk_pv/weer/horizon
+data/extern/uk_pv/clean/taak8*
+data/extern/uk_pv/clean/ukpv_horizon*
+data/extern/uk_pv/clean/ukpv_features_multimodel*
+docs/ui-review

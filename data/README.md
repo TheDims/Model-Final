@@ -36,3 +36,15 @@ These folders are in `.gitignore` (`data/extern/`). Download them yourself; the 
   set as environment variable `NLR_API_KEY`.
 
 Every person uses their **own** accounts and keys.
+
+## Combined dataset (all three in one table)
+`python build_combined_dataset.py` (after the cleaning scripts and the ERA5 caches) puts the three datasets on one
+common basis: 30-min steps, time stamp = start of the interval in UTC, power in kW and per kWp, ERA5 weather and sun
+position for every site, one quality flag. It checks itself (time zones, units, duplicates) and stops if a check fails.
+
+- **`data/combined_public/`** – HKUST + UK PV, 45 sites. These two licences allow sharing with attribution, so this
+  folder is in the repository. Column description and rules: `data/combined_public/README.md`.
+  Rebuild: `SOLAR_COMBINED_SOURCES=hkust,ukpv python build_combined_dataset.py` (PowerShell:
+  `$env:SOLAR_COMBINED_SOURCES = "hkust,ukpv"`).
+- **`data/combined/`** – the same plus the 2 Kaggle plants (47 sites). Only on your own computer (git ignores it):
+  the Kaggle licence is "Data files © Original Authors", not an open licence.

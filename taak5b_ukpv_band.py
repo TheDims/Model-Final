@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-TAAK 5b - stap 6  -  UK PV: band P10-P90 (FR9) met ECHTE voorspellingen  (BESLISSINGEN #51)
+TAAK 5b - stap 6  -  UK PV: band P10-P90 (FR9) met ECHTE voorspellingen  (DECISIONS #51)
 ==========================================================================================
 Model Final - SolarHome Forecast (MADS4E, ISEP)
 
@@ -101,7 +101,7 @@ verdict = {"dag 1": GOOD[0] <= cov <= GOOD[1],
 print("Regel #51 (75-85 %):", verdict)
 horizon.round(3).to_csv(OUT / "band_horizon.csv")
 (OUT / "samenvatting.json").write_text(json.dumps({
-    "taak": "5b stap 6 - band met echte voorspellingen (BESLISSINGEN #51)", "band_dag1": BAND,
+    "taak": "5b stap 6 - band met echte voorspellingen (DECISIONS #51)", "band_dag1": BAND,
     "dekking_dag1_%": cov, "breedte_dag1_%": width, "per_seizoen": per_season, "per_klasse": per_class,
     "band_per_dag": bands, "horizon": horizon.round(3).to_dict("index"), "regel": verdict},
     indent=2, ensure_ascii=False, default=float), encoding="utf-8")
@@ -127,7 +127,7 @@ axs[1].legend(fontsize=7)
 save(fig, OUT / "01_band.png")
 print("klaar:", OUT)
 
-# %% 4. Verbetering (BESLISSINGEN #54, ACHTERAF): band elke week op de laatste 4 weken; factor (A) of optellen (B)
+# %% 4. Verbetering (DECISIONS #54, ACHTERAF): band elke week op de laatste 4 weken; factor (A) of optellen (B)
 PRED_BINS = [-1, 0.05, 0.2, 0.5, 9]
 full = predict(TR, between("2024-06-01", UKPV_PERIOD[1]))          # frozen model; juni = in-sample (gemeld)
 full["week"] = full.DATE_TIME.dt.to_period("W-SUN")

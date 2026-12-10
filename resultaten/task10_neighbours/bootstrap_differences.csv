@@ -1,0 +1,8 @@
+pair,difference_pp,low_pp,high_pp,significant
+B: mean of 3 neighbours - A: f = 1 (current start),-2.6097,-2.8032,-2.423,True
+C: median of all other houses - A: f = 1 (current start),-2.5764,-2.7559,-2.4055,True
+B: mean of 3 neighbours - C: median of all other houses,-0.0333,-0.0883,0.0219,False
+"B: mean of 3 neighbours - D: own 4 weeks (v2, reference)",0.5427,0.4916,0.601,True
+own 1 wk + neighbours (1/4 : 3/4) - own 1 wk,-0.1219,-0.214,-0.0283,True
+own 2 wk + neighbours (2/4 : 2/4) - own 2 wk,-0.0596,-0.1016,-0.0202,True
+own 3 wk + neighbours (3/4 : 1/4) - own 3 wk,-0.0276,-0.0415,-0.0142,True

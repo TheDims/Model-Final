@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-Live voorspelling voor elke locatie in India met eindmodel v2 (BESLISSINGEN #53, #60)
+Live voorspelling voor elke locatie in India met eindmodel (DECISIONS #53, #60)
 ====================================================================================
-Overgenomen uit V5 solarhome/forecast.py (zelfde functies voor de app); het model is nu eindmodel v2:
+Overgenomen uit V5 solarhome/forecast.py (zelfde functies voor de app); het model is nu eindmodel:
   1. weersvoorspelling van Open-Meteo (+ de afgelopen 45 dagen: regen -> stof, en kalibratie);
   2. natuurkunde (solarcore/physics.py, dezelfde code als bij het trainen): pvlib met kWp, dakhoek, richting
      en de eigen setup van het huis -> PHYS_KW;
   3. v2 (solarcore/model_v2.py): voorspelling = w_d x f x pvlib + (1 - w_d) x gemiddelde dag, met f en de
-     gemiddelde dag uit de laatste 4 weken ingevoerde opwek (elke week bijgewerkt; geen data -> f = 1, niet mengen);
+     gemiddelde dag uit de laatste 4 weken ingevoerde opwek (elke week bijgewerkt). No own data: f = mean f of
+     the 3 nearest users (TASK 10); without neighbours f = 1; no blending with the mean day.
   4. band P10-P90 variant B (voorspelling + kwantielen per voorspelklasse, fractie van kWp).
 
 expected_history(...)  verwachte opwek van de AFGELOPEN dagen met schone panelen (pvlib, zonder f): voor de
@@ -25,7 +26,8 @@ from solarcore import model_v2 as v2
 from solarcore.config import APP_ROUGH_FROM_DAY
 from solarcore.weather import get_forecast, get_history, rain_per_day, ATTRIBUTION, VARS
 from solarcore.physics import hourly_to_15min, soiling_loss, panel_inputs, PARAMS
-from .config import INDIA, MODEL_FILE, TZ
+from solarcore.neighbours import neighbour_factor, load_community
+from .config import INDIA, MODEL_FILE, TZ, COMMUNITY_FILE, NEIGHBOURS_K, NEIGHBOURS_MAX_KM
 
 _MODEL = None
 # solarcore gebruikt _W voor weermodel-straling; de app (V5) gebruikt de namen zonder _W
@@ -36,7 +38,7 @@ FALLBACK = {"versie": "fallback", "params": PARAMS, "rad_shift_min": -30, "min_c
 
 
 def load_model():
-    """Eindmodel v2 (solarcore/config.py: APP_MODEL_FILE); ontbreekt het bestand -> FALLBACK."""
+    """Eindmodel (solarcore/config.py: APP_MODEL_FILE); ontbreekt het bestand -> FALLBACK."""
     global _MODEL
     if _MODEL is None:
         _MODEL = joblib.load(MODEL_FILE) if MODEL_FILE.exists() else FALLBACK
@@ -84,20 +86,31 @@ def _today():
     return pd.Timestamp.now(tz=TZ).tz_localize(None).normalize()
 
 
-def calibration(d, measured, today):
-    """v2-kalibratie uit de ingevulde dagopbrengst (kWh) van de 4 weken vóór deze week (maandag):
+def calibration(d, measured, today, lat=None, lon=None, community=None):
+    """eindmodel-kalibratie uit de ingevulde dagopbrengst (kWh) van de 4 weken vóór deze week (maandag):
     f = som gemeten / som pvlib; c = som gemeten / som heldere hemel (gemiddelde dag = c x CS_GHI).
-    shortcut: dagtotalen i.p.v. kwartieren (de app vraagt alleen kWh per dag); bij kwartierdata -> v2.week_stats."""
+    shortcut: dagtotalen i.p.v. kwartieren (de app vraagt alleen kWh per dag); bij kwartierdata -> v2.week_stats.
+
+    TASK 10 (decision #76): a new user without own data gets the mean f of the 3 nearest users (within
+    NEIGHBOURS_MAX_KM) instead of f = 1. With 1-27 own days: f = n/28 x own f + (1 - n/28) x neighbour f
+    (UK test: better than own f alone in the first weeks). No neighbours: unchanged (f = 1 / own f)."""
     week = today - pd.Timedelta(days=today.weekday())
     days = pd.date_range(week - pd.Timedelta(weeks=v2.WEEKS), week - pd.Timedelta(days=1)).date
     meas = pd.Series(measured, dtype=float).reindex(days).dropna()
     g = d.assign(date=d.DATE_TIME.dt.date).groupby("date")
     pv, cs = (g.PHYS_KW.sum() * 0.25).reindex(meas.index), (g.CS_GHI.sum() * 0.25).reindex(meas.index)
     ok = pv.notna() & (pv > 0)
+    f_nb, nb = 1.0, {"n": 0, "km": []}
+    if lat is not None and lon is not None:
+        table = load_community(COMMUNITY_FILE) if community is None else community
+        f_nb, nb = neighbour_factor(lat, lon, table, k=NEIGHBOURS_K, max_km=NEIGHBOURS_MAX_KM)
+    base = {"since": str(week.date()), "n_neighbours": nb["n"], "neighbour_km": nb["km"], "f_neighbours": f_nb}
     if ok.sum() == 0:
-        return {"f": 1.0, "c": np.nan, "n_days": 0, "since": str(week.date())}
-    return {"f": float(meas[ok].sum() / pv[ok].sum()), "c": float(meas[ok].sum() / cs[ok].sum()),
-            "n_days": int(ok.sum()), "since": str(week.date())}
+        return {"f": f_nb, "c": np.nan, "n_days": 0, **base}
+    f_own = float(meas[ok].sum() / pv[ok].sum())
+    full = v2.WEEKS * 7
+    f = f_own if nb["n"] == 0 or ok.sum() >= full else (ok.sum() / full) * f_own + (1 - ok.sum() / full) * f_nb
+    return {"f": float(f), "f_own": f_own, "c": float(meas[ok].sum() / cs[ok].sum()), "n_days": int(ok.sum()), **base}
 
 
 def band(pred_kw, kwp, m):
@@ -108,7 +121,7 @@ def band(pred_kw, kwp, m):
 
 
 def simulate_location(lat, lon, kwp=3.0, tilt=None, azimuth=180.0, hourly=None, elevation=None,
-                      overrides=None, days=16, measured=None):
+                      overrides=None, days=16, measured=None, community=None):
     """Hele periode per kwartier: de afgelopen 45 dagen (weer zoals het WAS) en de komende dagen (voorspelling),
     met band p10/p90, FUTURE, DAYS_AHEAD (vandaag = 1) en ROUGH. measured: {datum: kWh} ingevulde opwek.
     Geeft (tabel, parameters, kalibratie)."""
@@ -120,7 +133,7 @@ def simulate_location(lat, lon, kwp=3.0, tilt=None, azimuth=180.0, hourly=None, 
         hourly, elevation = get_forecast(lat, lon, days=days, past_days=45)
     d = run_model(hourly, lat, lon, elevation, kwp, tilt, azimuth, p, m)
     today = _today()
-    cal = calibration(d, measured or {}, today)
+    cal = calibration(d, measured or {}, today, lat, lon, community)
     d["FUTURE"] = d.DATE_TIME >= today
     d["DAYS_AHEAD"] = np.where(d.FUTURE, (d.DATE_TIME.dt.normalize() - today).dt.days + 1, 0)
     weights = m["v2"]["menggewichten_per_dag"]

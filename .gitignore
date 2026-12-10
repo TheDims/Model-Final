@@ -1,17 +1,21 @@
 # ---------- Data ----------
-# Ruwe Kaggle-data gaat NIET mee (licentie niet bevestigd) -> zie data/README.md om te downloaden
+# Raw Kaggle data is NOT included (licence "Data files (c) Original Authors") -> see data/README.md to download it
 data/Plant_*_Generation_Data.csv
 data/Plant_*_Weather_Sensor_Data.csv
-# Opgeschoonde data is afgeleid van de Kaggle-data; fase0_data.py maakt hem lokaal opnieuw
+# Cleaned data is derived from the Kaggle data; fase0_data.py rebuilds it locally
 data/clean/
-# Externe datasets (TAAK 5): groot, zelf te downloaden (zie README)
+# External datasets (Task 5): large, download them yourself (see data/README.md)
 data/extern/
-# App: gegevens van de gebruiker blijven lokaal (NFR5, GDPR); alleen het lege voorbeeld gaat mee
+# Combined dataset (contains the Kaggle data): build it with build_combined_dataset.py
+data/combined/
+# Neighbour table of real users (Task 10): never in git; only the example goes along
+modellen/community_f.csv
+# App: the user's data stays local (NFR5, GDPR); only the empty example goes along
 app/gebruiker/*
 !app/gebruiker/mijn_panelen.example.json
 
-# ---------- Resultaten ----------
-# Run 1 staat in resultaten/split30/. De losse mappen hieronder zijn exacte kopieën daarvan.
+# ---------- Results ----------
+# Run 1 is in resultaten/split30/. The folders below are exact copies of it.
 /resultaten/fase0/
 /resultaten/fase1/
 /resultaten/fase2/
@@ -20,15 +24,16 @@ app/gebruiker/*
 /resultaten/heatmaps/
 /resultaten/diagnose/
 /resultaten/model_info.json
-# Regressietest (alleen ter controle)
+# Regression test (check only)
 resultaten/split30_check/
 data/clean/split30_check/
 
-# ---------- Lokale AI-werkbestanden (AGENTS.md gaat wel mee) ----------
+# ---------- Local AI working files (working rules for the team: CONTRIBUTING.md) ----------
+AGENTS.md
 CLAUDE.md
 PROMPT_*.md
 
-# ---------- Python, editors, besturingssysteem ----------
+# ---------- Python, editors, operating system ----------
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/

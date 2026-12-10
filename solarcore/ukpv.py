@@ -16,7 +16,7 @@ from .config import UKPV_HF, UKPV_RAW
 
 # weerfeatures per bron (achtervoegsel _E = ERA5, _F1/_F2 = voorspeld 1/2 dagen eerder)
 FEAT = ["GHI_W", "KT_W", "CS_GHI_W", "POA", "EFF_T", "EFF_T_KT", "CLOUD", "T", "WS10", "PHYS"]
-FIXED = {"relative_humidity_2m": 75.0, "surface_pressure": 1013.0, "precipitation": 0.0}   # BESLISSINGEN #38
+FIXED = {"relative_humidity_2m": 75.0, "surface_pressure": 1013.0, "precipitation": 0.0}   # DECISIONS #38
 
 
 def ensure_token():
@@ -152,7 +152,7 @@ def era5_system(chosen, sid):
 
 def model_frame(rad_shift, chosen):
     """Tabel per halfuur voor alle gekozen systemen: opwek + weer uit 3 bronnen (_E, _F1, _F2), COSZ, DAY, SLOT,
-    MONTH, SEASON, OK. Gecachet per tijdverschuiving (BESLISSINGEN #38)."""
+    MONTH, SEASON, OK. Gecachet per tijdverschuiving (DECISIONS #38)."""
     from .config import UKPV_CLEAN, UKPV_PERIOD, UKPV_WEATHER, UKPV_DA_MODEL, UKPV_SEASONS, MIN_COSZ
     start, end = UKPV_PERIOD
     cache = UKPV_CLEAN / f"ukpv_features_shift{rad_shift}.parquet"

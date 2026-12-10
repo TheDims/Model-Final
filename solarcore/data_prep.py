@@ -95,7 +95,7 @@ def plant_15min(p):
 
 
 def flag_dips(clean, setup_days):
-    """Vlag DIP: plant-brede dip (BESLISSINGEN #10). De sensor meet zon (> 0,2 kW/m²), maar de hele plant
+    """Vlag DIP: plant-brede dip (DECISIONS #10). De sensor meet zon (> 0,2 kW/m²), maar de hele plant
     levert < 30 % van de verwachte opwek. Verwacht = straling x mediane verhouding AC_KW/IRRADIATION van die
     plant, ALLEEN uit de opzetdagen (geen info uit de testdagen). Niet uit het weer te voorspellen ->
     weglaten bij trainen en beoordelen, net als omvormer-uitval. Geeft (tabel, verhouding per plant)."""

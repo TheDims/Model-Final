@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-TAAK 5b - stap 3  -  UK PV: echte dag-vooruit-fout (TAAK 4b) en horizon dag 1-15 (TAAK 7)  (BESLISSINGEN #38)
+TAAK 5b - stap 3  -  UK PV: echte dag-vooruit-fout (TAAK 4b) en horizon dag 1-15 (TAAK 7)  (DECISIONS #38)
 ============================================================================================================
 Model Final - SolarHome Forecast (MADS4E, ISEP)
 
@@ -54,7 +54,7 @@ def era5(sid):
     return era5_system(chosen, sid)
 
 
-# %% 0a. Tijdverschuiving straling: alleen ERA5 in jan-jun 2024 (BESLISSINGEN #38)
+# %% 0a. Tijdverschuiving straling: alleen ERA5 in jan-jun 2024 (DECISIONS #38)
 rows = []
 for sid in chosen.index:
     h, elev = era5(sid)

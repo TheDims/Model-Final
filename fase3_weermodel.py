@@ -62,7 +62,7 @@ clean = add_clearsky(add_solar(add_time(clean)))
 sp = day_split(clean.DATE_TIME)
 N_SETUP, N_DAYS = sp["n_opzet"], sp["n_dagen"]
 era = {p: load_era5(*PLANT_LOCATIONS[p]) for p in PLANTS}
-VAL = [(range(1, last + 1), tuple(val)) for last, val in fold_days(N_SETUP)]   # BESLISSINGEN #17
+VAL = [(range(1, last + 1), tuple(val)) for last, val in fold_days(N_SETUP)]   # DECISIONS #17
 TR_TXT, TE_TXT = f"dag 1-{N_SETUP}", f"dag {N_SETUP + 1}-{N_DAYS}"
 print(f"Run {RUN_NAME} | training {TR_TXT}, test {TE_TXT}")
 

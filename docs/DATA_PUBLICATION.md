@@ -18,6 +18,16 @@ Status 10 December 2026. Licences checked on that date.
 
 ## Files in the package
 
+**Ready to publish: [`data/combined_public/`](../data/combined_public/)** (in this repository, 28 MB). Hong Kong and
+the UK in one consistent table, made by `build_combined_dataset.py` (decision #80): 45 sites, 30 minutes, time stamp
+= start of the interval in UTC, power in kW and per kWp, ERA5 weather and sun position for every site, one quality
+flag `quality_ok`. It holds `solar_combined_30min.parquet` (1.10 million rows), `solar_combined_daily.csv` and
+`solar_combined_sites.csv`, and a README with every column, the rules and the attribution. The Kaggle plants are not
+in it. This folder can be uploaded as it is, together with this file and the code (a GitHub release).
+
+**Optional: the cleaned files at their original resolution** (15 min for Hong Kong, with the weather station columns).
+They are not in the repository; build them as described below.
+
 | File | Made by | Rows | Content |
 |---|---|---|---|
 | `hkust_15min.csv` | `taak5a_hkust_data.py` | 5 stations × 15 min | `DATE_TIME` (HKT, start of the quarter-hour), `STATION`, `P_KW` (sum of the inverters, kW), weather station columns `GHI_SENSOR` (W/m²), `T_AIR` (°C), `WIND` (m/s), `RH` (%), `COSZ`, and the flags `DAG` (daylight), `SENSOR_OK`, `STORING` (known fault month), `UITVAL` (outage), plus `KWP_AC` and `KWP_DC` |
@@ -27,7 +37,7 @@ Status 10 December 2026. Licences checked on that date.
 
 Column names with Dutch words: `DAG` day, `STORING` fault, `UITVAL` outage, `SLECHTE_DAG` bad day.
 
-To build the package: download the sources as described in `data/README.md`, run the scripts in the order given in
+To build these files: download the sources as described in `data/README.md`, run the scripts in the order given in
 the main `README.md` (Task 5a and 5b), and copy the files above from `data/extern/` into one folder with this file.
 
 ## Cleaning steps
@@ -47,19 +57,21 @@ energy of the 30 minutes before t.
 divides Plant 1 DC power by 10 (a known source error), removes failed inverter rows and interpolates sensor gaps of up
 to one hour.
 
-All choices, with date and reason, are in `BESLISSINGEN.md` (in Dutch).
+All choices, with date and reason, are in [`DECISIONS.md`](../DECISIONS.md).
 
 ## Findings to publish with the data
 
 - The final model is physics, not training: pvlib turns the weather forecast into the power of the panel, and one
   factor per home, calibrated each week on the last four weeks, corrects it. A new home needs no training period.
 - Day-ahead error on the 40 UK homes (test Jul 2024 – Mar 2025, real ECMWF forecasts): 14.3 % nRMSE for the final
-  model. The weather forecast, not the model, limits the accuracy: with the plant's own sensor the error on the
-  Kaggle data is 5.5 %, with ERA5 15.0 %.
-- The forecast beats an average day up to about five days ahead.
+  model. The weather forecast, not the model, limits the accuracy: on the Kaggle test days (run 2, days 25–34) the
+  error is 5.2 % with the plant's own irradiance sensor and 14.3 % with ERA5 weather (LR POA).
+- The weather forecast clearly beats an average day up to day 4 ahead; from day 7 an average day is better. The final
+  model blends the two per day ahead, which is better than either on every day.
+- A new home without data can start with the factor of the 3 nearest users: 17.5 % → 14.9 % nRMSE (Task 10).
 - Full results: the wiki report (chapters Evaluation and Development) and the team's paper.
 
-Numbers come from `README.md` and `resultaten/`; check them against the final report before publishing.
+Numbers come from [`docs/RESULTS.md`](RESULTS.md) and `resultaten/`; check them against the final report before publishing.
 
 ## Citation and attribution text
 
