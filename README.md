@@ -10,7 +10,7 @@ a training period.
 |---|---|
 | this file | install and run, how the final model works, the data, a map of the repository |
 | [`docs/RESULTS.md`](docs/RESULTS.md) | all results: phases 0–4 and run 2 (Kaggle, India), Tasks 5–10 (Hong Kong, UK, neighbours) |
-| [`DECISIONS.md`](DECISIONS.md) | every choice with date, reason and the alternative (#1–#83) |
+| [`DECISIONS.md`](DECISIONS.md) | every choice with date, reason and the alternative (#1–#84) |
 | [`data/README.md`](data/README.md) | where to get each dataset and which accounts you need |
 | [`docs/DATA_PUBLICATION.md`](docs/DATA_PUBLICATION.md) | what may be published, with licences and attribution text |
 | [`docs/UI_HANDOFF.md`](docs/UI_HANDOFF.md) | how the app code is organised |
@@ -33,7 +33,7 @@ The app opens at http://localhost:8501. On Windows you can also double-click `st
 
 **Run from Docker Hub** (no Python, no download of the code): `docker run -p 8501:8501 dimmep/solarhome-app`, then
 open http://localhost:8501. The image is [`dimmep/solarhome-app`](https://hub.docker.com/r/dimmep/solarhome-app)
-(tags `1.0` and `latest`; the app only, no datasets).
+(tag `latest` is the newest version, now `1.1`; `1.0` is the first version; the app only, no datasets).
 
 **With Docker from the code** (no Python needed): `docker compose up`, then open http://localhost:8501.
 
