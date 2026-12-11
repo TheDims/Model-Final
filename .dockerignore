@@ -26,3 +26,6 @@ data/extern/uk_pv/clean/taak8*
 data/extern/uk_pv/clean/ukpv_horizon*
 data/extern/uk_pv/clean/ukpv_features_multimodel*
 docs/ui-review
+# regression test of run 1 (git ignores it too): only needed locally
+resultaten/split30_check
+modellen/*_check.joblib
