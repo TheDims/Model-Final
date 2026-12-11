@@ -14,7 +14,13 @@ Student project of the **Minor in Applied Data Science for Engineering (MADS4Eng
 
 ## Try it in 1 minute
 
-**With Docker** (no Python needed):
+**From Docker Hub** (one command, no Python and no code needed):
+```
+docker run -p 8501:8501 dimmep/solarhome-app
+```
+Open <http://localhost:8501>. Image: [`dimmep/solarhome-app`](https://hub.docker.com/r/dimmep/solarhome-app).
+
+**With Docker from the code** (no Python needed):
 ```
 git clone https://github.com/TheDims/Model-Final.git
 cd Model-Final
