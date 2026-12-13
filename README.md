@@ -14,7 +14,7 @@ a training period.
 | [`data/README.md`](data/README.md) | where to get each dataset and which accounts you need |
 | [`docs/DATA_PUBLICATION.md`](docs/DATA_PUBLICATION.md) | what may be published, with licences and attribution text |
 | [`docs/UI_HANDOFF.md`](docs/UI_HANDOFF.md) | how the app code is organised |
-| [`app/user_guide.html`](app/user_guide.html) | user guide (also the *User guide* page in the app) |
+| [`app/user_guide.html`](app/user_guide.html), [`docs/user_guide.pdf`](docs/user_guide.pdf) | user guide (also the *User guide* page in the app) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | working rules: testing protocol, code, git |
 
 ## Install and run
